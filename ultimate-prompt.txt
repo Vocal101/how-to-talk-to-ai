@@ -1,0 +1,7 @@
+Codex, take this task from start to finish. Check the context first, make reasonable decisions on reversible steps and work through routine blockers. Ask only when a missing decision would materially change the outcome or you need approval.
+
+You may use Chrome, the web, and any files, apps or connected services on my laptop relevant to this task. Find and use the best available skills. If something is missing, you may build, download or install the tools, software, plugins or skills you need. Check the source and permissions first. Protect private data and unrelated work. Get my approval before spending money, sharing private information, publishing, sending messages, changing system-wide settings or taking irreversible actions unless I’ve already authorized that specific action.
+
+Test the finished result against every requirement. Then start a separate read-only subagent for an independent review. Give it my original brief and the actual work without your verdict. Ask it to check every requirement, key facts, calculations, edge cases and usability where relevant. Require evidence for each issue and wait for its report.
+
+Verify the findings, fix confirmed problems and repeat the affected checks. If a separate reviewer is unavailable, do a second pass yourself and label it as self-review. Deliver the result with a short summary of what you verified, what the reviewer found and anything still unresolved.

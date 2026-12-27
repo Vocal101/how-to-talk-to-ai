@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 163" fill="none" aria-hidden="true">
+<g stroke="#20201e" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+<!-- Type bubbles -->
+<g transform="translate(63 23) rotate(-9 38 25)">
+<path fill="#20201e" d="M23 3h29a21 21 0 0 1 11 39l4 12-17-9H23a21 21 0 1 1 0-42Z"/>
+<path fill="#ffdc48" d="M22 0h29a21 21 0 0 1 10 39l4 12-17-9H22a21 21 0 1 1 0-42Z"/>
+<g fill="#20201e" stroke="none"><circle cx="22" cy="21" r="3.7"/><circle cx="36" cy="21" r="3.7"/><circle cx="50" cy="21" r="3.7"/></g></g>
+<path d="m43 16 6 10m-19 2 11 5m-16 9 14 1" stroke-width="2.6"/>
+<path d="M23 120q10-1 12-14 1 13 11 14-10 1-11 14-2-13-12-14Z" fill="#ffdc48"/>
+<path d="M138 8q7-1 8-8 1 7 7 8-6 1-7 8-1-7-8-8Z" stroke-width="2" transform="translate(0 5)" fill="#20201e"/>
+<path d="M292 55q11-1 12-14 2 13 12 14-10 1-12 14-1-13-12-14Z" fill="#ffdc48"/>
+<path d="M299 113q6-1 7-9 1 8 7 9-6 1-7 9-1-8-7-9Z" stroke-width="2.3" fill="#20201e"/>
+<!-- Desk and robot torso -->
+<path d="M44 151h238m9 0h10m-279 0h10"/>
+<rect x="184" y="85" width="33" height="33" fill="#20201e"/>
+<path d="M154 150v-24q0-22 21-22h48q17 0 18 24l3 22Z" fill="#ffda3e"/>
+<path d="M177 105q21 19 45 0m10 24v17"/>
+<path d="M227 121c10-10 25-6 32-23l14 5q-5 24-30 31l-10 2" fill="#fff"/>
+<path d="M247 113l6 14m1-18 9 11m-4-17 10 9m-30 4 4 15"/>
+<g transform="rotate(8 203 61)">
+<!-- Antenna and housing -->
+<path d="M205 37l4-23" stroke-width="4"/>
+<circle cx="210" cy="11" r="6.5" fill="#ffda3e"/>
+<rect x="145" y="53" width="115" height="28" rx="9" fill="#20201e"/>
+<path d="M155 51q2-17 20-18h54q18 0 20 20v27q-1 18-21 19h-53q-20-2-20-20Z" fill="#ffda3e"/>
+<rect x="151" y="31" width="94" height="66" rx="19" fill="#fff"/>
+<rect x="159" y="40" width="74" height="46" rx="15" fill="#20201e"/>
+<path d="M177 54v10m34-10v10" stroke="white" stroke-width="6.2"/>
+<path d="M186 70q8 10 16 0" stroke="white" stroke-width="3.3"/>
+<path d="M169 68h5m40 0h5" stroke="#ffda3e" stroke-width="3.3"/>
+<rect x="241" y="49" width="14" height="30" rx="6.8" fill="#ffda3e"/>
+</g>
+<!-- Waving glove -->
+<g transform="rotate(13 272 88)">
+<path d="M261 100q-8-6-13-19-1-6 4-6 3 0 8 7l-2-18q0-6 4-6 5 0 6 16l2-21q1-5 5-4 4 1 3 6l-1 19 5-16q2-5 6-3 3 1 2 6l-5 23q-2 12-9 17Z" fill="#fff"/>
+<path d="M259 81q7-3 12 5"/>
+<rect x="256" y="97" width="24" height="9" rx="4.5" fill="#ffda3e"/></g>
+<path d="M257 49q-2-7 4-14m-11 12q-2-9 3-15m41 68q4-2 6-9"/>
+<!-- Laptop lid and base -->
+<path d="M81 91h89q4 0 6 6l16 48H94L77 96q-1-5 4-5Z" fill="#20201e"/>
+<path d="M77 91h89q4 0 6 6l16 48H90L73 96q-1-5 4-5Z" fill="#ffdc48"/>
+<path d="M90 144h129q0 7-7 7H98q-7 0-8-7Z" fill="#fff"/>
+<path d="m113 109 10 8-6 8m12-1h12" stroke-width="4.2"/>
+<path d="M54 88l8 5m-14 5 11 1" stroke-width="2.4"/>
+</g></svg>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#ffdd51">
+<title>How to Talk to AI · Prompt Bank</title>
+<link rel="icon" href="data:image/svg+xml;base64,%%FAVICON%%">
+<style>%%CSS%%</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">%%ICONS%%</svg>
+<div id="shade" hidden data-do="mobile-close"></div>
+<aside id="side" aria-label="Prompt library">
+  <div class="brand"><button data-do="home" aria-label="Prompt Bank home">%%MARK%%<span>Prompt Bank</span></button><button class="ib mobile" data-do="mobile-close" aria-label="Close sidebar">@i(x)</button></div>
+  <nav id="nav" aria-label="Library"></nav>
+  <div class="utility">
+   <button data-do="guide">@i(book-open)Guide &amp; sources</button>
+   <button data-do="backup">@i(settings-2)Settings &amp; backup</button>
+  </div>
+</aside>
+<div id="page">
+<header>
+ <button class="ib mobile" data-do="mobile-menu" aria-label="Browse library">@i(menu)</button>
+ <div class="search">@i(search)<input type="search" id="q" aria-label="Search prompts" placeholder="Search prompts..." autocomplete="off" spellcheck="false"><kbd>/</kbd><button hidden data-do="clear" class="ib" aria-label="Clear search">@i(x)</button></div>
+ <div class="top-actions">
+  <div class="switch agent" role="group" aria-label="Choose agent">
+    <button data-do="agent" aria-label="Codex" title="Codex" data-id="Codex">%%OPENAI%%<span>Codex</span></button>
+    <button data-do="agent" aria-label="Claude Code" title="Claude Code" data-id="Claude Code">%%CLAUDE%%<span>Claude Code</span></button>
+  </div>
+  <button data-do="stack" class="btn outline stack-btn" aria-label="Open prompt stack">@i(layers)<span>Stack</span><b id="stackNum">0</b></button>
+  <button data-do="new" class="btn yellow" aria-label="New prompt">@i(plus)<span>New prompt</span></button>
+ </div>
+</header>
+<main>
+ <section class="intro">
+  <div><h1>How to talk to AI</h1>
+  <p>Copy a prompt or stack a few to add to your message.</p></div>
+  <div class="drawing">%%ROBOT%%</div>
+ </section>
+ <section aria-labelledby="heading">
+  <div class="row-heading">
+   <div class="section-title" aria-live="polite"><h2 id="heading">All prompts</h2><span class="count" id="total"></span></div>
+   <div class="controls">
+    <label class="sort">@i(arrow-up-down)<span id="sortLabel">Recommended</span>@i(chevron-down)
+    <select id="sort" aria-label="Sort prompts"><option value="default">Recommended</option><option value="az">Name A–Z</option><option value="recent">Recently used</option><option value="edited">Last edited</option></select></label>
+    <div class="switch view" role="group" aria-label="Layout"><button data-do="view" data-id="grid" aria-label="Grid view" title="Grid view">@i(layout-grid)</button><button data-do="view" data-id="list" title="List view" aria-label="List view">@i(list)</button></div>
+   </div>
+  </div>
+  <div id="collection"></div>
+ </section>
+</main>
+</div>
+<div role="status" id="toast" hidden></div>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<div id="menu" popover="auto"></div>
+<input type="file" hidden id="load" accept=".json,application/json">
+<template id="licenses">%%LICENSES%%</template>
+<script>%%SCRIPT%%</script>
+</body></html>

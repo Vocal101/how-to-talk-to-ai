@@ -36,10 +36,12 @@
 <main>
  <section class="intro">
   <div><h1>How to talk to AI</h1>
-  <p>Copy a prompt or stack a few to add to your message.</p></div>
+  <p>Copy a prompt or stack a few to add to your message.</p>
+  <div id="examples" hidden></div></div>
   <div class="drawing">%%ROBOT%%</div>
  </section>
  <section aria-labelledby="heading">
+  <div id="word-tools" hidden></div>
   <div class="row-heading">
    <div class="section-title" aria-live="polite"><h2 id="heading">All prompts</h2><span class="count" id="total"></span></div>
    <div class="controls">
@@ -48,6 +50,7 @@
     <div class="switch view" role="group" aria-label="Layout"><button data-do="view" data-id="grid" aria-label="Grid view" title="Grid view">@i(layout-grid)</button><button data-do="view" data-id="list" title="List view" aria-label="List view">@i(list)</button></div>
    </div>
   </div>
+  <div id="matches" hidden></div>
   <div id="collection"></div>
  </section>
 </main>

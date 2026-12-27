@@ -68,6 +68,19 @@ design: [
 ["motion","Make motion useful","Use motion to show what moved, opened or changed. Keep frequent actions quick, prevent layout jumps and support reduced motion. Try the same action repeatedly and remove effects that get in the way.","For an interface that needs clearer feedback.","heuristics access"]
 ],
 website: [
+["slop","AI slop & vibe coding audit",`Codex, audit this site or app for the common problems people call “AI slop” or “vibe coding.” Start with the intended audience, the main job and what a successful outcome looks like. Run the actual product, inspect the implementation where available and capture the starting state. Judge design choices by their effect on the user. Preserve deliberate brand choices and working behavior.
+
+1. Visual design. Check hierarchy, typography, alignment, spacing, contrast and consistency. Flag interchangeable hero sections, repetitive card grids, decorative gradients, badge clutter, gratuitous animation and stock imagery only where they obscure the content or make this product feel generic. Recommend a concrete replacement grounded in the product.
+
+2. Content and trust. Check vague copy, filler, repeated claims, fake testimonials, invented metrics, placeholder assets and misleading success messages. Trace important claims to evidence. Remove or label unsupported material without making up replacements.
+
+3. Real behavior. With disposable data, follow the main journey end to end. Try navigation, buttons, forms, search, filters, back, refresh and reopening. Verify the actual outcome and saved state. Test empty, loading, invalid, slow, offline and failed states, double submissions and recovery. Look for dead controls, mock integrations and lost input.
+
+4. Usability. Try narrow mobile, desktop, widths in between, zoom and long content. Check overflow, touch targets, keyboard navigation, focus, labels, screen reader semantics, contrast and reduced motion. Check console and network errors. Measure loading, responsiveness and layout shifts where possible.
+
+5. Implementation. Check for hardcoded demo data, duplicated logic, brittle state, stale requests, missing validation, unhandled errors, unnecessary dependencies and missing tests. Review how sensitive data, configuration and server-side permissions are handled. Keep secrets out of the report. Stay within authorized test environments and avoid real transactions.
+
+Rank confirmed issues by user impact. For each, show the screen or file, how to reproduce it, evidence and the smallest useful fix. Separate defects from design preferences. If edits are in scope, fix the highest-impact problems, add targeted regression checks and rerun the same flows. Show before-and-after evidence and explicitly list anything unavailable or untested.`,"For a website or app that looks convincing but needs a real quality check. Include the project or preview, target audience and main task. Add “Review without editing” for a report only.","slop vibe frontend harness web wcag vitals defense quality"],
 ["browserqa","Test in a real browser","Use Codex to open the site in a real browser and complete the main flow on desktop and mobile with test data. Check the visible result and console, fix reproducible problems and rerun the flow. Say which views you actually tested.","For a freshly built site or feature. Use a test environment for submissions.","web manual"],
 ["responsive","Make it responsive","Check the layout at 320, 390, 768 and 1440 pixels and slowly resize between them. Fix clipping, sideways scrolling, cramped controls and awkward text wraps. Recheck with long real content.","For layout bugs at different screen sizes.","responsive web"],
 ["a11y","Keyboard & accessibility","Complete the main flow with only a keyboard. Check focus order, visible focus, labels, headings, meaningful image descriptions and contrast. Fix what you can and list anything that still needs manual review.","For a practical first pass. A full accessibility audit goes further.","access web"],
@@ -116,7 +129,7 @@ writing: [
 ["paste","Ready to paste","Return only the finished text in the requested format, with no preamble, commentary or quotation marks around it. Keep the line breaks intentional and leave out any sign-off I didn’t ask for.","For sending the result straight into another app.","patterns tone"]
 ]
 }
-const featured = ['tools','independent','auto','direction','browserqa','sources','skills','bug','voice','limits','proof','responsive','polish','team','choice','draft','inspect','expert']
+const featured = ['slop','tools','independent','auto','direction','browserqa','sources','skills','bug','voice','limits','proof','responsive','polish','team','choice','draft','inspect','expert']
 const originals = Object.entries(catalogue).flatMap(([cat,rows])=>rows.map(([id,title,body,tip,sources],n)=>({id,title,body,cat,tip,sources:sources.split(" "),rank:featured.includes(id)?featured.indexOf(id):100+n}))).sort((a,b)=>a.rank-b.rank)
 const starterById = new Map(originals.map(p=>[p.id,p]))
 const pinnedId = 'ultimate'

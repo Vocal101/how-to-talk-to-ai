@@ -359,6 +359,117 @@ article.pinned:hover{border-color:#c2a12e}
  .pinned .card-bottom{flex-direction:column-reverse;gap:2px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Plain-language search and vocabulary cards */
+#examples{display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:11px}
+#examples button{font-size:13px;font-weight:560;letter-spacing:-.2px;padding:3px 7px;border-radius:5px;color:#54441c;background:#fff5c9}
+#examples button:hover{background:#ffe378}
+.dictionary-intro h1{font-size:clamp(34px,2.8vw,47px)}
+.dictionary-intro p{margin-top:6px}
+#word-tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 24px}
+.topic-button{display:inline-flex;line-height:1.35;gap:7px;border:1px solid var(--line);padding:7px 11px;font-size:13.5px;letter-spacing:-.18px;font-weight:550;color:#40423d;background:white;border-radius:9px}
+.topic-button .i{color:var(--glyph,currentColor);width:16px;height:16px}
+.topic-button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.topic-button[aria-pressed=true] .i{color:var(--sun)}
+.topic-button:hover:not([aria-pressed=true]){background:var(--tint,#f6f6f3)}
+#matches{margin-bottom:15px}
+#matches button{background:#f4f4ef;color:#43453c;text-align:left;display:flex;justify-content:flex-start;padding:10px 15px;font-size:14px;width:100%;gap:12px}
+#matches span{overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-weight:440}
+#matches .i:last-child{margin-left:auto}
+#matches button:hover{background:#fff2b3}
+.grid.dictionary{grid-template-columns:repeat(2,minmax(0,1fr))}
+.word .card-title{font-size:19px}
+.word .read{margin:13px 0 14px}
+.problem,.definition{display:block;font-size:14.5px;line-height:1.45;margin-top:6px}
+.problem{color:#474941;font-weight:570;letter-spacing:-.2px}
+.definition{color:#666860;font-weight:430}
+.word .card-bottom{border-top:1px solid #ededed;padding-top:12px;gap:5px}
+.word-buttons{display:flex;gap:12px;align-items:center}
+.inspect-word{font-size:13px;color:#53564f;gap:5px;padding:6px 1px}
+.inspect-word:hover{text-decoration:underline}
+.inspect-word .i{width:15px;height:15px}
+.word .btn.copy{padding-inline:11px;min-width:0}
+#collection.list .word{grid-template-columns:154px minmax(0,1fr) 277px 28px}
+.list .word .card-top>div{justify-self:end;margin:0}
+.list .word .read{margin:0}
+.list .word .card-bottom{padding:0;border:0}
+.list .word .definition{display:none}
+.list .word .problem{font-weight:460;font-size:14px;line-height:1.4;margin-top:4px}
+.content .quote{font-weight:640;font-size:18px;letter-spacing:-.35px;color:var(--ink);margin-bottom:5px}
+.content .explain{font-size:15.5px;margin-bottom:18px}
+.request{border-radius:10px;background:#fff8d9;padding:16px}
+.request h3{font-weight:660;font-size:14px;letter-spacing:-.15px;color:#715813;margin-bottom:7px}
+.request .verbatim{font-size:16px;line-height:1.5}
+.demobox{padding:0 15px 12px;background:#f6f6f1;margin:14px 0 18px;border-radius:11px;overflow:hidden}
+#diagram{margin:0 -15px 11px;background:#f1f1ea}
+#diagram svg{max-height:155px;display:block;width:100%}
+.demobox label{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.demobox output{font-weight:550;font-size:13px;text-align:right}
+#demo-input{padding:0;margin:7px 0;cursor:pointer;accent-color:#454539}
+.demobox p{font-size:13px;line-height:1.4;color:var(--muted)}
+@media(min-width:1680px){
+ .grid.dictionary{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:1141px) and (max-width:1320px){
+ .grid:not(.dictionary) .word-buttons .inspect-word{display:none}
+}
+@media(max-width:1150px){
+ #collection.list .word{grid-template-columns:minmax(0,1fr) 284px 32px}
+ .list .word .badge{display:none}
+ .list .word .card-top>div{grid-column:3}
+ .list .word .card-bottom{grid-column:2}
+ .list .word .read{grid-column:1}
+}
+@media(max-width:1020px){
+ .word-buttons{gap:8px}
+ .word .add{font-size:13px;gap:4px}
+ .word .btn.copy{font-size:13px;gap:5px;padding-inline:9px}
+ .word .card-title{font-size:18px}
+ .dictionary-intro .drawing{max-width:195px}
+}
+@media(max-width:780px){
+ .grid.dictionary{grid-template-columns:minmax(0,1fr)}
+ .dictionary-intro .drawing{display:none}
+ .dictionary-intro p{max-width:none}
+ .dictionary-intro h1{font-size:29px}
+ .topic-button{padding:6px 9px;font-size:13px}
+ #word-tools{margin:0 0 17px;gap:6px}
+ .word .read{margin:12px 0}
+}
+@media(max-width:650px){
+ .dictionary-intro{padding:17px 0}
+ .dictionary-intro h1{font-size:26px}
+ #examples{gap:5px}
+ #examples button{font-size:12px}
+ #word-tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:3px 2px 9px;margin-bottom:6px}
+ .topic-button{flex:none}
+ .list .word .card-top{display:flex}
+ .list .word .badge{display:inline-flex}
+ .list .word .card-title{font-size:17px}
+ .list .word .card-bottom{margin:0}
+ .word-buttons{gap:11px}
+ .word .btn.copy{font-size:13px}
+ .word .problem,.word .definition{font-size:14px}
+ .content .quote{font-size:16px}
+ .content .explain{font-size:14.5px}
+ #matches span{display:none}
+ .section-title h2{font-size:18px}
+ .dictionary .word .card-bottom{padding-top:10px}
+}
+@media(max-width:360px){
+ .word-buttons .inspect-word{display:none}
+ .word .badge{font-size:11.5px}
+ .dialog-foot [data-do=word-save]{font-size:12px;padding:0 3px}
+}
+@media(max-height:860px){
+ #nav button{height:34px}
+ #nav>div{gap:2px}
+ #nav>div+div{padding-top:14px}
+ #nav{gap:13px}
+}
+@media(max-height:750px){
+ #nav button{height:31px}
+}
 </style>
 </head>
 <body>
@@ -630,6 +741,55 @@ article.pinned:hover{border-color:#c2a12e}
 <symbol id="i-pin" viewBox="0 0 24 24">
   <path d="M12 17v5" />
   <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" />
+</symbol>
+<symbol id="i-book-a" viewBox="0 0 24 24">
+  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+  <path d="m8 13 4-7 4 7" />
+  <path d="M9.1 11h5.7" />
+</symbol>
+<symbol id="i-gem" viewBox="0 0 24 24">
+  <path d="M10.5 3 8 9l4 13 4-13-2.5-6" />
+  <path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z" />
+  <path d="M2 9h20" />
+</symbol>
+<symbol id="i-box" viewBox="0 0 24 24">
+  <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+  <path d="m3.3 7 8.7 5 8.7-5" />
+  <path d="M12 22V12" />
+</symbol>
+<symbol id="i-bone" viewBox="0 0 24 24">
+  <path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z" />
+</symbol>
+<symbol id="i-camera" viewBox="0 0 24 24">
+  <path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" />
+  <circle cx="12" cy="13" r="3" />
+</symbol>
+<symbol id="i-gamepad-2" viewBox="0 0 24 24">
+  <line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" />
+</symbol>
+<symbol id="i-map" viewBox="0 0 24 24">
+  <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" />
+  <path d="M15 5.764v15" />
+  <path d="M9 3.236v15" />
+</symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24">
+  <path d="m12 14 4-4" />
+  <path d="M3.34 19a10 10 0 1 1 17.32 0" />
+</symbol>
+<symbol id="i-sliders-horizontal" viewBox="0 0 24 24">
+  <path d="M10 5H3" />
+  <path d="M12 19H3" />
+  <path d="M14 3v4" />
+  <path d="M16 17v4" />
+  <path d="M21 12h-9" />
+  <path d="M21 19h-5" />
+  <path d="M21 5h-7" />
+  <path d="M8 10v4" />
+  <path d="M8 12H3" />
 </symbol></svg>
 <div id="shade" hidden data-do="mobile-close"></div>
 <aside id="side" aria-label="Prompt library">
@@ -662,7 +822,8 @@ article.pinned:hover{border-color:#c2a12e}
 <main>
  <section class="intro">
   <div><h1>How to talk to AI</h1>
-  <p>Copy a prompt or stack a few to add to your message.</p></div>
+  <p>Copy a prompt or stack a few to add to your message.</p>
+  <div id="examples" hidden></div></div>
   <div class="drawing"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 163" fill="none" aria-hidden="true">
 <g stroke="#20201e" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
 <!-- Type bubbles -->
@@ -711,6 +872,7 @@ article.pinned:hover{border-color:#c2a12e}
 </div>
  </section>
  <section aria-labelledby="heading">
+  <div id="word-tools" hidden></div>
   <div class="row-heading">
    <div class="section-title" aria-live="polite"><h2 id="heading">All prompts</h2><span class="count" id="total"></span></div>
    <div class="controls">
@@ -719,6 +881,7 @@ article.pinned:hover{border-color:#c2a12e}
     <div class="switch view" role="group" aria-label="Layout"><button data-do="view" data-id="grid" aria-label="Grid view" title="Grid view"><svg class="i" aria-hidden="true"><use href="#i-layout-grid"/></svg></button><button data-do="view" data-id="list" title="List view" aria-label="List view"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg></button></div>
    </div>
   </div>
+  <div id="matches" hidden></div>
   <div id="collection"></div>
  </section>
 </main>
@@ -930,6 +1093,80 @@ const categories = {
  writing: ["Writing","feather","red"]
 }
 
+// Sources for the dictionary, game development prompts and site audit.
+Object.assign(references, {
+  rt:["Epic Games","Hardware ray tracing","https://dev.epicgames.com/documentation/en-us/unreal-engine/hardware-ray-tracing-in-unreal-engine","Evaluate which lighting effects justify the additional cost on supported hardware."],
+  pt:["Epic Games","Path tracer","https://dev.epicgames.com/documentation/en-us/unreal-engine/path-tracer-in-unreal-engine","Use a reference render to see what a faster real-time method is missing."],
+  sssDoc:["Epic Games","Subsurface shading model","https://dev.epicgames.com/documentation/unreal-engine/subsurface-shading-model-in-unreal-engine?lang=en-US","Light can travel through skin or wax before it reappears on the surface."],
+  uvChannel:["Epic Games","Using UV channels with static meshes","https://dev.epicgames.com/documentation/en-us/unreal-engine/using-uv-channels-with-static-meshes-in-unreal-engine","Texture mapping and baked lighting may need different UV layouts."],
+  gradeDoc:["Epic Games","Color grading and the filmic tonemapper","https://dev.epicgames.com/documentation/en-us/unreal-engine/color-grading-and-the-filmic-tonemapper-in-unreal-engine","Evaluate scene color after controlling exposure and display mapping."],
+  light: ["Godot","3D lights and shadows","https://docs.godotengine.org/en/stable/tutorials/3d/lights_and_shadows.html","Light type, apparent size, shadow distance and bias affect different parts of the image."],
+  contact: ["Epic Games","Contact shadows","https://dev.epicgames.com/documentation/en-us/unreal-engine/contact-shadows-in-unreal-engine","Fine shadow detail helps small objects and feet meet the ground. Screen-space techniques depend on what the camera sees."],
+  shadow: ["LearnOpenGL","Shadow mapping","https://learnopengl.com/Advanced-Lighting/Shadows/Shadow-Mapping","Compare self-shadowing and detached shadows when choosing a depth offset."],
+  gi: ["Godot","Global illumination","https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/introduction_to_global_illumination.html","Indirect illumination accounts for light bouncing between surfaces."],
+  bake: ["Godot","Lightmap global illumination","https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/using_lightmap_gi.html","Baking trades lighting flexibility for lower runtime cost on static geometry."],
+  probes: ["Godot","Reflection probes","https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/reflection_probes.html","A local environment capture can fill gaps when a reflecting object leaves the screen."],
+  mirror: ["Epic Games","Planar reflections","https://dev.epicgames.com/documentation/en-us/unreal-engine/planar-reflections-in-unreal-engine","A mirrored camera view costs extra rendering work. Reserve it for prominent flat surfaces."],
+  environment: ["Godot","Environment and post-processing","https://docs.godotengine.org/en/stable/tutorials/3d/environment_and_post_processing.html","Exposure, tone mapping, ambient occlusion, reflections and glow operate at different stages."],
+  fog: ["Godot","Volumetric fog","https://docs.godotengine.org/en/stable/tutorials/3d/volumetric_fog.html","Local light scattering can give beams visible depth. Check renderer support and cost."],
+  mat: ["Godot","Standard Material 3D","https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html","Separate color, surface direction and surface response when diagnosing a material."],
+  pbr: ["Khronos Group","Physically based rendering in glTF","https://www.khronos.org/gltf/pbr/","Base color, roughness, metalness and transmission describe different physical properties."],
+  fresnel: ["LearnOpenGL","PBR theory","https://learnopengl.com/PBR/Theory","The viewing angle and the distribution of microscopic surface angles shape highlights."],
+  shader: ["Godot","Your first 3D shader","https://docs.godotengine.org/en/stable/tutorials/shaders/your_first_shader/your_first_3d_shader.html","Shaders can change vertex positions and the appearance of individual surface samples."],
+  mesh: ["Khronos Group","Meshes in glTF","https://github.khronos.org/glTF-Tutorials/gltfTutorial/gltfTutorial_009_Meshes.html","A scene can place the same geometry several times and use distinct materials on its parts."],
+  geometry: ["Godot","Building geometry with SurfaceTool","https://docs.godotengine.org/en/stable/tutorials/3d/procedural_geometry/surfacetool.html","Vertices carry information such as position, normal and texture coordinates."],
+  uv: ["Blender","UV operators","https://docs.blender.org/manual/en/5.0/modeling/meshes/editing/uv.html","Different unfolding and projection methods trade seams against texture distortion."],
+  texture: ["LearnOpenGL","Textures","https://learnopengl.com/Getting-started/Textures","Sampling, wrapping and smaller texture levels affect the appearance of a surface at different distances."],
+  skin: ["Khronos Group","Vertex skinning","https://github.khronos.org/glTF-Tutorials/gltfTutorial/gltfTutorial_020_Skins.html","Joints and weights determine how a model bends around its skeleton."],
+  morph: ["Khronos Group","Morph targets","https://github.khronos.org/glTF-Tutorials/gltfTutorial/gltfTutorial_018_MorphTargets.html","Weighted shape changes let a mesh move between expressions."],
+  ik: ["Godot","Inverse kinematics","https://docs.godotengine.org/en/stable/classes/class_skeletonik3d.html","A limb can follow a hand or foot target by adjusting the rest of the chain. Use the solver supported by your engine version."],
+  anim: ["Godot","Introduction to animation","https://docs.godotengine.org/en/stable/tutorials/animation/introduction.html","Keyframes mark specific values on a timeline. The curves between them shape the motion."],
+  tree: ["Godot","Animation trees","https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html","Transitions, blend spaces and root motion connect animation with player movement."],
+  retarget: ["Godot","Retargeting 3D skeletons","https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/retargeting_3d_skeletons.html","Align bone roles and rest poses before transferring an animation to another character."],
+  cam: ["Godot","Camera projection","https://docs.godotengine.org/en/stable/classes/class_camera3d.html","Field of view, projection and clipping planes affect how much of a scene appears on screen."],
+  follow: ["Godot","Camera tracking","https://docs.godotengine.org/en/stable/classes/class_camera2d.html","Margins and smoothing can limit unwanted camera movement."],
+  arm: ["Godot","Spring arms","https://docs.godotengine.org/en/stable/classes/class_springarm3d.html","A shape or ray test can keep a third-person camera out of walls."],
+  depth: ["LearnOpenGL","Depth testing","https://learnopengl.com/Advanced-OpenGL/Depth-testing","Depth precision and overlapping surfaces can cause visible flickering."],
+  particles: ["Godot","3D particles","https://docs.godotengine.org/en/stable/tutorials/3d/particles/index.html","Emitters distribute particles in space and control how an effect begins."],
+  platform: ["Game Maker’s Toolkit","Behind the Code","https://gmtk.itch.io/platformer-toolkit/devlog/395523/behind-the-code","Tune acceleration, jump shape and small timing allowances separately."],
+  buffer: ["Tooster","Input buffering and coyote time","https://tooster.itch.io/chapter-01/devlog/560384/input-buffering-coyote-time","Remembering an early press and accepting a late press solve different timing problems."],
+  physics: ["Godot","Physics introduction","https://docs.godotengine.org/en/stable/tutorials/physics/physics_introduction.html","Choose the right collision shapes and body types before tuning the response."],
+  rays: ["Godot","Ray-casting","https://docs.godotengine.org/en/stable/tutorials/physics/ray-casting.html","A line or a swept shape can tell you what lies ahead of a character."],
+  ccd: ["Godot","Rigid body collision detection","https://docs.godotengine.org/en/stable/classes/class_rigidbody2d.html","Continuous checks can help small, fast objects avoid passing through obstacles."],
+  timing: ["Glenn Fiedler","Fix Your Timestep!","https://www.gafferongames.com/post/fix_your_timestep/","Separate the simulation clock from the time it takes to draw a frame."],
+  interp: ["Godot","Physics interpolation","https://docs.godotengine.org/en/stable/tutorials/physics/interpolation/physics_interpolation_introduction.html","Blending physics poses can smooth movement between fixed simulation updates."],
+  hit: ["Masahiro Sakurai · Source Gaming translation","Thinking About Hitstop","https://sourcegaming.info/2015/11/11/thoughts-on-hitstop-sakurais-famitsu-column-vol-490-1/","A very short pause can make a hit easier to perceive."],
+  combat: ["Andrew Allbright","Combat systems and fighting games","https://andrewallbright.com/competitive-fighting-games-as-framework-of-game-combat-system/","Separate the time before a strike, the window it can hit and the time before the next action."],
+  loop: ["Unity","How to find your core game loop","https://unity.com/blog/find-your-core-game-loop","Identify the choices and actions players repeat most often."],
+  block: ["The Level Design Book","Blockout","https://book.leveldesignbook.com/process/blockout","Test spacing, scale and navigation with simple shapes before building final art."],
+  path: ["Godot","3D navigation","https://docs.godotengine.org/en/stable/tutorials/navigation/navigation_introduction_3d.html","A navigation mesh describes which areas a character can traverse."],
+  tile: ["Godot","Using tilemaps","https://docs.godotengine.org/en/stable/tutorials/2d/using_tilemaps.html","A grid of reusable tiles separates the map layout from the artwork."],
+  sprite: ["Godot","2D sprite animation","https://docs.godotengine.org/en/stable/tutorials/2d/2d_sprite_animation.html","Animation frames can come from individual images or one sheet."],
+  parallax: ["Godot","2D parallax","https://docs.godotengine.org/en/stable/tutorials/2d/2d_parallax.html","Background layers moving at different speeds suggest depth."],
+  prof: ["Godot","The profiler","https://docs.godotengine.org/en/stable/tutorials/scripting/debug/the_profiler.html","Locate a slow frame and identify where the time went before changing implementation."],
+  opt: ["Godot","Optimizing 3D performance","https://docs.godotengine.org/en/stable/tutorials/performance/optimizing_3d_performance.html","Use measurements to choose between visibility, geometry and pixel-cost improvements."],
+  inst: ["Godot","MultiMesh optimization","https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html","Drawing many instances together can reduce submission costs for repeated objects."],
+  lod: ["Godot","Mesh level of detail","https://docs.godotengine.org/en/stable/tutorials/3d/mesh_lod.html","A distant mesh can use fewer triangles while retaining its outline."],
+  cull: ["Godot","Occlusion culling","https://docs.godotengine.org/en/stable/tutorials/3d/occlusion_culling.html","Skip hidden objects where the visibility test costs less than drawing the objects."],
+  aa: ["Godot","3D antialiasing","https://docs.godotengine.org/en/stable/tutorials/3d/3d_antialiasing.html","Compare jagged edges, shimmer, softness and motion trails in the same scene."],
+  slop: ["Supercharge Design","60+ Signs of AI Slop in UI Design","https://supercharge.design/blog/60-signs-of-ai-slop-in-ui-design","Look for repeated layout decisions that ignore the content, brand or task. Style alone cannot establish how a site was built."],
+  vibe: ["ICSE SEIP research paper","Vibe Coding in Practice","https://arxiv.org/abs/2510.00328","This review of practitioner accounts highlights skipped quality checks. Use those concerns as test ideas for a particular project."],
+  wcag: ["W3C","How to Meet WCAG","https://www.w3.org/WAI/WCAG22/quickref/","Use testable accessibility criteria for input, readable content, focus, errors and navigation."],
+  dialogues: ["W3C","Modal dialog pattern","https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/","Check initial focus, tab order, closing and the return to the invoking control."],
+  type: ["Google · web.dev","Typography","https://web.dev/learn/design/typography","Responsive text should remain comfortable to read across available widths."],
+  vitals: ["Google · web.dev","Web Vitals","https://web.dev/articles/vitals","Loading, responsiveness and visual stability need different measurements."],
+  defense: ["OWASP","Authorization Cheat Sheet","https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html","Check that every protected action is authorized by the trusted service."],
+  quality: ["GitHub","Responsible use of Copilot agents","https://docs.github.com/en/copilot/responsible-use/copilot-coding-agent","Review generated changes and verify them in the actual project."],
+  mdn: ["MDN","Glossary of web terms","https://developer.mozilla.org/en-US/docs/Glossary","Shared names for browser behavior, data exchange and web components."],
+  api: ["Microsoft","Web API design best practices","https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design","Define the resource, operation and response a client can depend on."],
+  fetch: ["MDN","Using Fetch","https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch","Handle network failures, response status and cancellation explicitly."],
+  caching: ["Microsoft","Cache-Aside pattern","https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside","Choose a freshness policy and consider how updates affect cached reads."],
+  db: ["PostgreSQL","Transactions","https://www.postgresql.org/docs/current/tutorial-transactions.html","Group related writes so an incomplete operation can be rolled back together."],
+  store: ["MDN","Window.localStorage","https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage","Browser storage has a scope and can be unavailable. Local file behavior varies by browser."],
+  debounce: ["MDN","Debounce","https://developer.mozilla.org/en-US/docs/Glossary/Debounce","Wait for a pause to group repeated events into one operation."],
+  tests: ["Ham Vocke · MartinFowler.com","The Practical Test Pyramid","https://martinfowler.com/articles/practical-test-pyramid.html","Choose checks at the level where the failure occurs, including tests between components."]
+})
+
 // Stable IDs keep saved prompts, favorites and stacks working across builds.
 const catalogue = {
 permission: [
@@ -1000,6 +1237,19 @@ design: [
 ["motion","Make motion useful","Use motion to show what moved, opened or changed. Keep frequent actions quick, prevent layout jumps and support reduced motion. Try the same action repeatedly and remove effects that get in the way.","For an interface that needs clearer feedback.","heuristics access"]
 ],
 website: [
+["slop","AI slop & vibe coding audit",`Codex, audit this site or app for the common problems people call “AI slop” or “vibe coding.” Start with the intended audience, the main job and what a successful outcome looks like. Run the actual product, inspect the implementation where available and capture the starting state. Judge design choices by their effect on the user. Preserve deliberate brand choices and working behavior.
+
+1. Visual design. Check hierarchy, typography, alignment, spacing, contrast and consistency. Flag interchangeable hero sections, repetitive card grids, decorative gradients, badge clutter, gratuitous animation and stock imagery only where they obscure the content or make this product feel generic. Recommend a concrete replacement grounded in the product.
+
+2. Content and trust. Check vague copy, filler, repeated claims, fake testimonials, invented metrics, placeholder assets and misleading success messages. Trace important claims to evidence. Remove or label unsupported material without making up replacements.
+
+3. Real behavior. With disposable data, follow the main journey end to end. Try navigation, buttons, forms, search, filters, back, refresh and reopening. Verify the actual outcome and saved state. Test empty, loading, invalid, slow, offline and failed states, double submissions and recovery. Look for dead controls, mock integrations and lost input.
+
+4. Usability. Try narrow mobile, desktop, widths in between, zoom and long content. Check overflow, touch targets, keyboard navigation, focus, labels, screen reader semantics, contrast and reduced motion. Check console and network errors. Measure loading, responsiveness and layout shifts where possible.
+
+5. Implementation. Check for hardcoded demo data, duplicated logic, brittle state, stale requests, missing validation, unhandled errors, unnecessary dependencies and missing tests. Review how sensitive data, configuration and server-side permissions are handled. Keep secrets out of the report. Stay within authorized test environments and avoid real transactions.
+
+Rank confirmed issues by user impact. For each, show the screen or file, how to reproduce it, evidence and the smallest useful fix. Separate defects from design preferences. If edits are in scope, fix the highest-impact problems, add targeted regression checks and rerun the same flows. Show before-and-after evidence and explicitly list anything unavailable or untested.`,"For a website or app that looks convincing but needs a real quality check. Include the project or preview, target audience and main task. Add “Review without editing” for a report only.","slop vibe frontend harness web wcag vitals defense quality"],
 ["browserqa","Test in a real browser","Use Codex to open the site in a real browser and complete the main flow on desktop and mobile with test data. Check the visible result and console, fix reproducible problems and rerun the flow. Say which views you actually tested.","For a freshly built site or feature. Use a test environment for submissions.","web manual"],
 ["responsive","Make it responsive","Check the layout at 320, 390, 768 and 1440 pixels and slowly resize between them. Fix clipping, sideways scrolling, cramped controls and awkward text wraps. Recheck with long real content.","For layout bugs at different screen sizes.","responsive web"],
 ["a11y","Keyboard & accessibility","Complete the main flow with only a keyboard. Check focus order, visible focus, labels, headings, meaningful image descriptions and contrast. Fix what you can and list anything that still needs manual review.","For a practical first pass. A full accessibility audit goes further.","access web"],
@@ -1048,10 +1298,364 @@ writing: [
 ["paste","Ready to paste","Return only the finished text in the requested format, with no preamble, commentary or quotation marks around it. Keep the line breaks intentional and leave out any sign-off I didn’t ask for.","For sending the result straight into another app.","patterns tone"]
 ]
 }
-const featured = ['tools','independent','auto','direction','browserqa','sources','skills','bug','voice','limits','proof','responsive','polish','team','choice','draft','inspect','expert']
+const featured = ['slop','tools','independent','auto','direction','browserqa','sources','skills','bug','voice','limits','proof','responsive','polish','team','choice','draft','inspect','expert']
 const originals = Object.entries(catalogue).flatMap(([cat,rows])=>rows.map(([id,title,body,tip,sources],n)=>({id,title,body,cat,tip,sources:sources.split(" "),rank:featured.includes(id)?featured.indexOf(id):100+n}))).sort((a,b)=>a.rank-b.rank)
 const starterById = new Map(originals.map(p=>[p.id,p]))
 const pinnedId = 'ultimate'
+
+// Each row contains a stable ID, term, plain-language symptom, definition,
+// paste-ready request, additional search phrases and source keys.
+const topics = {
+  "lighting": [
+    "Lighting & shadows",
+    "sun",
+    "brown"
+  ],
+  "materials": [
+    "Reflections & materials",
+    "gem",
+    "blue"
+  ],
+  "models": [
+    "Models & textures",
+    "box",
+    "indigo"
+  ],
+  "rig": [
+    "Rigging & animation",
+    "bone",
+    "pink"
+  ],
+  "camera": [
+    "Camera & effects",
+    "camera",
+    "purple"
+  ],
+  "feel": [
+    "Movement & combat",
+    "gamepad-2",
+    "orange"
+  ],
+  "world": [
+    "Worlds & 2D",
+    "map",
+    "green"
+  ],
+  "performance": [
+    "Game performance",
+    "gauge",
+    "teal"
+  ],
+  "ux": [
+    "Websites & UX",
+    "panels-top-left",
+    "blue"
+  ],
+  "code": [
+    "Code & data",
+    "square-terminal",
+    "indigo"
+  ]
+}
+const vocabulary = {
+ lighting: [
+  ["contact","Contact shadows","My character looks like it’s floating","Small shadows at points where surfaces almost touch help feet, wheels and props look grounded.","Check that feet and props actually touch the ground. Then refine contact shadows at those points and verify they stay attached as the camera moves.","floating feet hovering detached shadow grounding object ground","contact light"],
+  ["bias","Shadow bias","There’s a gap below every shadow","A small depth offset prevents a surface from casting a shadow on itself. Too much can make the shadow pull away.","Tune shadow bias and normal bias on the problem light. Compare the gap under a shoe with self-shadowing on a sloped surface before and after.","peter panning peter-panning detached flying floating shadow acne stripes","light shadow"],
+  ["penumbra","Penumbra","The shadow edges look cut out","The penumbra is the partially lit band at a shadow’s edge. A larger apparent light source usually makes it wider.","Keep shadows tight where objects touch the ground and let the penumbra broaden with separation. Adjust source size or the supported soft-shadow method and compare a close and distant caster.","soft shadows hard sharp blurry edge softness harsh","light shadow"],
+  ["ao","Ambient occlusion (AO)","The corners look flat and hollow","A shading approximation that darkens creases where nearby geometry blocks ambient light. SSAO estimates this from the screen view.","Use subtle ambient occlusion around recesses and joints. Check the result in motion and reduce radius or strength if dark halos form around silhouettes.","ssao crevice corners contact depth flat scene","environment mat"],
+  ["gi","Global illumination (GI)","Sunlit rooms have pitch-black corners","A lighting system that accounts for light reaching objects indirectly after bouncing off other surfaces.","Check the available global illumination options for this renderer. Add believable bounced light to the room, keep the sun direction clear and compare the cost with the original scene.","bounce light indirect illumination color bleeding interiors dark room","gi"],
+  ["key","Key light","I can’t tell where the light comes from","The dominant light that establishes the direction and form of a subject.","Establish a single motivated key light from the strongest visible source. Turn the other lights back on one at a time and keep the main shadow direction readable.","main light three point cinematic lighting direction flat","light"],
+  ["fill","Fill light","One side of the face disappears","Secondary light that lifts shadows and controls contrast relative to the main light.","Use soft fill light or bounced light to recover shadow detail on the face. Preserve the key light’s modeling and avoid a second distracting shadow.","three point black shadows dark side portrait contrast","light gi"],
+  ["rim","Rim light","The player blends into the background","Light from behind or beside a subject that catches its outline.","Use a restrained rim light from a plausible source to separate the player from the background. Check both dark and bright locations so it never becomes a constant glowing outline.","backlight edge silhouette separation three point","light mat"],
+  ["sun","Directional light","The sun behaves like a nearby lamp","A light whose rays travel in parallel, useful for a distant source such as the sun.","Use a directional light for the sun. Match the sky, highlights and cast shadows to its angle, then compare the same object at opposite ends of the map.","sunlight outdoor daylight parallel","light"],
+  ["point","Point light","The lamp should light the room around it","A local light that sends light out in all directions from one position. Some engines call it an omni light.","Use a point light inside the fixture. Tune its range and falloff at real scene scale, checking nearby walls for light leaking through them.","bulb torch range local omni light falloff","light"],
+  ["spot","Spotlight","I need a cone of light","A directed local light with an angle and a transition near the boundary of the beam.","Use a spotlight for the beam. Tune its inner and outer cone, falloff and shadow settings so the center is clear and the edge rolls off gradually.","flashlight cone beam stage torch","light"],
+  ["cascade","Cascaded shadow maps (CSM)","Outdoor shadows pop as I move","A technique that divides the camera’s view by distance so nearby sun shadows can receive more detail.","Inspect the directional shadow cascades while walking forward. Adjust split distances, blending and shadow range to reduce visible transitions without wasting detail at the horizon.","shimmer distance flicker cascade split sunlight","light"],
+  ["lightmap","Baked lighting & lightmaps","Static rooms cost too much to light","Lighting is computed ahead of time and stored, often in textures aligned to the scenery.","Bake lighting for static geometry if supported. Verify lightmap UV padding and resolution, then check that movable characters still fit the scene and doors behave correctly.","baking static indirect lighting uv2 mobile","bake"],
+  ["fog","Volumetric lighting","I want visible sunlight through the window","Scattering in a volume such as dust or mist makes light beams visible in the air.","Create restrained light shafts with localized volumetric fog where supported. Preserve visibility of the player and compare frame time with the effect disabled.","god rays light shafts volumetric fog mist haze smoke","fog"],
+  ["mapres","Shadow map resolution","The shadow looks like square pixels","A shadow map stores depth from a light’s viewpoint. Spreading the same number of samples over more space reduces detail.","Inspect shadow map resolution and the area each light covers. Tighten the useful range before increasing resolution, then compare fine edges and frame time on the same route.","pixelated jagged blocky low res shadow quality","light shadow"],
+  ["ambient","Ambient light","Everything is evenly bright and flat","A broad contribution to scene lighting, often based on a color or the sky. Too much can wash out directional shading.","Check the ambient light separately from the main light. Lower excessive ambient fill, recover shape through directional shading and verify shadow detail indoors and outside.","flat lighting washed out uniform no contrast","environment light"]
+ ],
+ materials: [
+  ["rough","Roughness","Everything looks like shiny plastic","A surface property that spreads reflections. Low roughness gives crisp highlights and high roughness gives broader ones.","Vary material roughness by surface and wear. Compare wood, metal and fabric under the same moving light and remove the uniform plastic sheen.","shiny glossy wet plastic too reflective matte specular blurry reflection","pbr fresnel"],
+  ["ssr","Screen-space reflections (SSR)","Reflections vanish at the screen edge","SSR traces against information visible to the camera. Reflected objects outside the frame can disappear.","Rotate the camera until the reflected object leaves the frame. If screen-space reflections drop out, blend in a suitable fallback such as a local reflection probe.","reflection disappearing cut off water puddle glass camera edges","probes mirror"],
+  ["probe","Reflection probe","The armor reflects the wrong room","A captured view of the surroundings used to approximate reflections near a specific location.","Place reflection probes for distinct spaces. Check their bounds, capture timing and blending by carrying a shiny object through a doorway.","cubemap environment map room metal reflection indoors","probes"],
+  ["planar","Planar reflection","I want a mirror that works off screen","A mirrored view of the scene rendered across a flat surface. It can be accurate and expensive.","Evaluate a planar reflection for the main flat mirror or water surface. Check off-screen objects, camera clipping and the extra render cost on target hardware.","mirror polished floor lake water reflection accuracy","mirror"],
+  ["pbr","Physically based rendering (PBR)","Materials look good in only one scene","A family of shading models that describes how surfaces interact with light using physical properties.","Check the PBR material inputs under neutral, indoor and outdoor lighting. Correct color space, roughness and metalness before compensating with extra lights.","realistic material realism rendering shading physically accurate","pbr mat"],
+  ["metal","Metalness","The metal looks like gray paint","The metallic input distinguishes exposed metal from insulating surfaces such as paint, plastic and rust.","Separate bare metal from paint and corrosion in the metalness map. Check that exposed metal has an environment to reflect before brightening its base color.","metallic steel rust gold armor chrome plastic","pbr"],
+  ["base","Base color / albedo","Shadows seem painted onto the object","The underlying material color. In a metallic workflow it also controls the tint of reflections on bare metal.","Inspect the base color map without scene lighting. Remove unintended baked highlights and directional shadows so the asset can relight naturally.","diffuse albedo map color texture lighting baked","pbr mat"],
+  ["spec","Specular highlight","The bright glint looks wrong","A view-dependent reflection of a light source on a surface.","Move the camera and key light separately. Check that the specular highlight follows the material normals and adjust its spread with roughness before changing light power.","gloss shiny hotspot highlight glint glare","fresnel mat"],
+  ["fresnel","Fresnel effect","Water looks equally reflective at every angle","For surfaces such as water, reflections typically get stronger as you look along the surface at a grazing angle.","Check the Fresnel response at a steep and a grazing angle. Balance reflection and transmission so shallow water is clearer from above and more reflective near the horizon.","glass rim viewing angle reflection ocean water","fresnel pbr"],
+  ["refraction","Refraction","The glass looks like clear plastic wrap","A change of light direction at a boundary between materials. Thickness and refractive index affect the visible distortion.","Check the glass thickness and index of refraction. Use transmission and restrained refraction where supported, then place a straight line behind the object to check distortion.","ior transparent glass distortion bend transmission","pbr"],
+  ["emit","Emission","The neon sign is bright but the wall is dark","An emissive material appears to give off light. Lighting nearby surfaces depends on the renderer and lighting setup.","Set the sign’s emission, then check whether it lights nearby geometry. Use supported indirect lighting or a matched local light for the spill and keep the lettering legible.","glow neon light wall self lit emissive","mat gi"],
+  ["normal","Normal map","The bricks look painted flat","A texture that changes the direction used for shading fine detail while leaving the actual outline alone.","Use a normal map for shallow surface relief. Check texture import settings and tangent orientation under a moving side light so raised details do not look dented.","bump texture flat dents inverted green channel relief","mat geometry"],
+  ["displace","Displacement","The rock still has a smooth outline","Displacement moves surface points so relief can change the silhouette when there is enough geometry.","Use geometry or displacement for large silhouette changes and a normal map for fine detail. Check the outline, shadow and collision shape at gameplay distance.","height map bumpy actual geometry relief","shader mat"],
+  ["shader","Shader","I need a custom surface effect","A small rendering program that can position vertices, shade surfaces or process pixels.","Isolate this effect in a shader with named controls for intensity, scale and speed. Test it on the target renderer, including a lower-cost fallback if needed.","glsl gpu custom material vertex fragment pixel shader","shader"],
+  ["ibl","Image-based lighting (IBL)","The model feels disconnected from its surroundings","An environment image supplies light or reflection information from different directions.","Use image-based lighting from an environment that matches the scene. Align its brightest direction with the key light and check the result on a matte and a polished sphere.","hdri panorama environment lighting map skybox","environment probes"],
+  ["raytrace","Ray tracing","I need accurate reflections of moving things","A family of techniques that follow rays through scene geometry to determine visibility, reflections or lighting.","Compare ray-traced reflections with the current method on supported hardware. Test moving and off-screen objects, report frame time and preserve a fallback for other devices.","rtx raytracing hardware reflections shadows realistic","rt"],
+  ["pathtrace","Path tracing","I want a reference for realistic lighting","A rendering technique that estimates light transport by sampling paths through the scene. More samples generally reduce noise.","If a path tracer is available, render a converged reference from the gameplay camera. Compare bounce light, shadows and reflections with the real-time version and target the most visible mismatch.","offline render noise samples lighting realism indirect","pt"],
+  ["sss","Subsurface scattering (SSS)","The skin looks like hard plastic","Light enters a material, scatters inside it and exits nearby. The effect helps convey skin, wax and other translucent materials.","Check scale and material settings before adding subtle subsurface scattering to skin. Compare thin backlit areas with thicker regions, preserving surface detail without a waxy glow.","skin plastic ears translucent wax character face","sssDoc"]
+ ],
+ models: [
+  ["mesh","Mesh","What is the actual 3D shape made of?","The surface geometry of a model, built from points connected into faces. A complete model can contain several meshes, materials and a skeleton.","Inspect the imported meshes in wireframe and shaded views. Identify which parts define the silhouette, which share geometry and which details come from textures.","model structure wireframe vertices polygons triangles geometry","mesh geometry"],
+  ["vertex","Vertex, edge & face","I need names for the parts of a mesh","A vertex is a point, an edge joins points and a face spans a boundary. Renderers commonly draw faces as triangles.","Inspect the vertices, edges and faces at the damaged area. Repair unintended gaps or duplicate faces while preserving sharp boundaries, UV seams and the silhouette.","vertices triangle polygon holes geometry mesh wireframe","geometry mesh"],
+  ["topology","Topology & edge flow","The elbow collapses when it bends","Topology describes which vertices connect. The paths formed by connected edges affect how a surface deforms.","Inspect edge flow around the joint in a bent pose. Adjust supporting edge loops and skin weights only where the shape collapses, then compare the full range of motion.","retopology retopo elbow knee loops deformation mesh","geometry skin"],
+  ["normals","Surface normals","One side of the model looks inside out","A normal points perpendicular to a surface or gives a smoothed shading direction. Face winding also affects which side is visible.","Inspect face winding, backface culling and vertex normals. Correct inverted faces and verify the result with a single-sided material and a rotating light.","black faces inside out invisible backface flipped polygons smoothing","geometry mat"],
+  ["hard","Hard and smooth shading","The sphere looks faceted","Hard shading keeps face directions separate. Smooth shading blends normal directions between vertices.","Check the silhouette first. Smooth the normals on curved areas, preserve deliberate hard edges and add geometry only where the actual outline looks angular.","flat shading low poly faceted jagged smoothing groups","geometry"],
+  ["uv","UV mapping","The texture stretches over the model","UV coordinates specify how points on a 3D surface line up with a flat image.","Apply a checker texture to inspect the UV map. Re-unwrap stretched regions, then check that squares remain consistent around curves and joints.","uv unwrapping texture distortion stretched warped checkerboard","uv geometry"],
+  ["seams","UV seams & islands","There are visible lines in the texture","Seams are cuts in the flattened surface. Each connected patch of flattened faces is a UV island.","Move visible UV seams away from focal areas where possible. Check island padding, neighboring colors and normal continuity at several viewing distances.","uv unwrap cuts island texture bleed line","uv texture"],
+  ["density","Texel density","One prop is much blurrier than the rest","The number of texture pixels allocated to a unit of surface length on a model.","Compare texel density with a checkerboard at the same world scale. Rebalance UV island sizes for similarly important surfaces and reserve extra resolution for close-ups.","blurry texture sharp resolution scale pixels per meter","uv texture"],
+  ["pivot","Pivot / origin","The door rotates around its middle","The point used as a reference for transformations such as rotation and scaling.","Move the door’s pivot to its hinge or use a parent at the hinge. Preserve the starting world position and test the full swing with its collider.","rotation anchor hinge center transform origin offset","mesh block"],
+  ["scale","Local and world transforms","The asset imports sideways or huge","A local transform is relative to a parent. Combining parent transforms determines the final world position, orientation and scale.","Check export units, axis conventions, parent transforms and scale against a known-size object. Reimport and compare the render mesh, skeleton and collider.","size rotation units import upside down gltf fbx hierarchy","mesh retarget"],
+  ["gltf","glTF / GLB","Which file carries my model into a game?","glTF describes scenes, meshes, materials and animation. GLB is its binary container and can bundle resources into a single file.","If the engine supports glTF, export a test GLB with the required textures and animations. Reopen it in a clean scene and verify scale, material channels, skeleton and clips.","file format export import 3d model missing textures glb","mesh pbr skin"],
+  ["mipmap","Mipmaps","Textures sparkle in the distance","Successively smaller versions of a texture that help match its resolution to its on-screen size.","Check mipmap generation and filtering on the shimmering texture. Compare the same camera path at a distance and close up before changing source resolution.","flickering texture far shimmer aliasing blurry detail","texture aa"],
+  ["atlas","Texture atlas","Tiny props use lots of separate images","A larger texture that contains several images. Each piece of geometry samples its assigned region.","Check whether compatible props can share a texture atlas and material. Pad the borders for smaller mip levels and measure draw calls before and after.","sprite sheet pack image batching bleed","texture opt"],
+  ["tangent","Tangent space","Bumps flip direction across a seam","A coordinate frame tied to the surface and UV directions. It lets normal-map detail follow a curved model.","Check that the baker and renderer use matching tangent space and normal-map conventions. Inspect mirrored UVs under a rotating light for inverted relief.","normal map green channel handedness shading seams","geometry mat"],
+  ["uv2","Lightmap UVs / UV2","Baked shadows appear on the wrong wall","A separate UV layout can give each surface a unique area for baked lighting, even when the color texture repeats.","Inspect the UV channel used for lightmaps. Separate unintended overlaps and add padding between islands at the actual bake resolution, then rebake and compare seams.","baked light leak overlapping shadows uv channel","uvChannel bake"],
+  ["orm","Packed texture channels (ORM)","My imported prop is suddenly dark and metallic","In a common ORM map, red stores occlusion, green roughness and blue metallic data. Other formats use different channel orders.","Inspect each packed texture channel against the source convention. Route occlusion, roughness and metalness to the correct inputs as linear data and check if smoothness needs inversion.","wrong materials gltf gloss roughness channel packing rgb","mat pbr"]
+ ],
+ rig: [
+  ["ik","Inverse kinematics (IK)","The feet float above stairs","A solver works backward from a target, adjusting a chain of bones to put a foot or hand in place.","Use foot IK during planted steps on uneven ground. Match each foot to the surface, limit hip correction and blend out in the air. Check stairs, slopes and flat ground.","floating feet hovering ground terrain hands grab ankle","ik"],
+  ["skin","Skinning & bone weights","The sleeve stretches when the arm lifts","Skinning connects mesh vertices to bones. Weights specify how strongly each bone influences a vertex.","Inspect bone weights around the shoulder and sleeve. Remove accidental influences, normalize the weights and test raised, lowered and twisted arm poses.","weight painting rigging stretching deform joints arm","skin"],
+  ["rig","Skeleton / rig","How do I make the model poseable?","A skeleton is a hierarchy of joints or bones. A rig adds controls and constraints for posing them.","Build or inspect the character rig. Check joint placement and hierarchy against the model, then test a squat, a reach and a turn before making full animations.","armature skeletal mesh bones character rigging","skin retarget"],
+  ["fk","Forward kinematics (FK)","I want the sword to follow the arm in an arc","In FK, rotating a parent joint carries the rest of the chain along with it.","Use forward kinematics for the free arm swing. Start the rotation at the shoulder, let the elbow and wrist follow and check the weapon tip’s arc.","arm rotation swing fk joints animation","skin ik"],
+  ["root","Root motion","The feet slide during a walk cycle","Movement authored into an animation’s root can drive the character through the world. A mismatch with controller speed can cause sliding.","Compare root motion with controller velocity and stride length. Give movement one source of truth and verify the planted foot stays still in world space through walk and run transitions.","foot sliding moonwalk ice skating treadmill walking","tree"],
+  ["blend","Blend space","Walking snaps straight into running","A blend space mixes animation clips according to inputs such as speed or direction.","Create a locomotion blend space driven by actual speed and direction. Match footfall phases and scrub slowly through walk, jog, run and diagonal movement.","blend tree transition pop movement locomotion crossfade","tree"],
+  ["machine","Animation state machine","Attacking interrupts the wrong animation","Named animation states and rules determine which clip can play next and when.","Map idle, locomotion, attack and recovery into a state machine. Define interruption rules, then test rapid input and landing during an action for stuck states.","animation cancel transition conditions lock stuck","tree"],
+  ["keyframe","Keyframes & easing","The motion looks robotic","Keyframes set values at specific times. Easing controls the speed of change between them.","Inspect the animation curves. Adjust keyframe spacing and easing so the motion builds speed, reaches a clear action pose and settles without unwanted drift.","tween interpolation linear stiff animation curve","anim"],
+  ["retarget","Animation retargeting","A borrowed walk cycle twists my model","Retargeting adapts animation from one skeleton to a different skeleton.","Retarget the clip by mapping corresponding bones and aligning rest poses. Check shoulder orientation, foot contact and stride length on the receiving character.","t pose a pose skeleton transfer twisted animation","retarget"],
+  ["morph","Morph targets / blend shapes","I want expressive facial movement","Weighted changes to vertex positions let the same mesh form different shapes.","Use facial blend shapes for blinks and expressions. Test combined weights at extremes and keep eyelids clear of the eyes.","shape keys lips blinking expression face","morph"]
+ ],
+ camera: [
+  ["fov","Field of view (FOV)","The camera feels too zoomed in","The angle visible through a perspective camera. A larger angle shows more of the scene from the same spot.","Tune the field of view at a fixed camera position. Specify the horizontal or vertical axis, compare two aspect ratios and check edge distortion before moving the camera.","wide angle fisheye zoom cramped camera perspective","cam"],
+  ["ortho","Orthographic projection","I want a board game view without perspective","Objects keep the same projected size at different depths. An angled orthographic camera can create an isometric view.","Try an orthographic camera for the board. Set its angle and size to keep tiles readable, then check picking and framing at the edges of the map.","isometric strategy top down diorama flat projection","cam"],
+  ["spring","Camera collision / spring arm","The camera goes through walls","A collision-aware camera arm shortens when an obstacle comes between the subject and its intended camera position.","Add a spring arm or swept camera collision check. Exclude the player, move inward before crossing walls and ease back out after leaving tight spaces.","camera clipping behind wall third person obstruction","arm"],
+  ["dead","Camera dead zone","The camera follows every little twitch","A region where the subject can move without immediately shifting the camera.","Give the camera a small dead zone and smooth follow outside it. Keep the player readable during quick reversals and short jumps without introducing persistent lag.","camera jitter shaking tracking drag margin damping","follow"],
+  ["clip","Clipping planes","Nearby objects disappear when I approach","The near and far planes bound the depth range the camera can draw.","Check camera clipping planes against the scene scale. Keep required near objects visible and avoid an unnecessarily large depth range. Recheck distant surfaces for flicker.","near far clipping cut off camera depth","cam depth"],
+  ["zfighting","Z-fighting","Overlapping surfaces flicker","Two surfaces compete for the same depth value on screen, so different fragments win as the view moves.","Locate coplanar or duplicate surfaces causing Z-fighting. Remove unintended overlap or use a proper decal, then test near and far camera positions.","flickering floor overlapping textures flashing depth fighting","depth cam"],
+  ["dof","Depth of field (DOF)","I want the background out of focus","A lens effect keeps a chosen range of distances sharp and blurs other depths.","Use restrained depth of field for close-ups. Track the subject’s focus distance and verify important targets and interface text stay sharp during gameplay.","bokeh blur portrait camera cinematic lens","environment"],
+  ["bloom","Bloom / glow","The lights bleed into everything","A post-process spreads bright image regions into their surroundings.","Tune exposure before bloom. Reduce glow around ordinary surfaces and preserve a readable bright core on lights. Compare a dark scene and daylight.","glow neon halo washed out bright blurry emissive","environment"],
+  ["exposure","Exposure & tone mapping","The sky is white and shadows are crushed","Exposure sets overall brightness. Tone mapping compresses a wide range of brightness into what a display can show.","Check exposure and tone mapping using the same indoor and outdoor views. Recover important bright and dark details, then test the transition for distracting brightness changes.","hdr washed out color clipping overexposed dark auto exposure","environment"],
+  ["particle","Particle emitter","I need a puff of dust when landing","An emitter creates many small moving elements with controlled lifetimes and initial motion.","Trigger a short particle burst at the contact point. Scale dust count and speed with landing force, fade it quickly and check repeated landings for visual clutter.","vfx sparks smoke particles burst effect","particles"],
+  ["grade","Color grading","The scene colors feel inconsistent","A finishing pass that shapes color and contrast across shadows, middle tones and highlights.","Set lighting and exposure first. Then grade a representative bright and dark view together, preserving skin tones, readable gameplay cues and intentional UI colors.","colour grading cinematic saturation palette contrast lut post processing","gradeDoc"]
+ ],
+ feel: [
+  ["coyote","Coyote time","I press jump just after leaving a ledge and fall","A short grace period lets a jump count just after ground contact ends.","Add tunable coyote time after walking off an edge. Consume it once and cancel it on a deliberate jump. Test presses just before and after the grace window.","late jump missing falling platformer ledge forgiving controls","platform buffer"],
+  ["buffer","Input buffering","Jump does nothing just before I land","A recent input is held briefly until the action becomes legal.","Buffer a jump pressed shortly before landing. Consume it once on contact and expire stale inputs. Test early taps, held buttons and a normal grounded jump.","early jump missed press input lag unresponsive controls platformer","buffer"],
+  ["jump","Variable jump height","Every jump goes the same height","A short tap produces a lower jump than holding the button.","Implement variable jump height with an early-release cutoff during ascent. Preserve the full jump arc and compare taps, partial holds and full holds.","platformer jump arc short hop hold","platform"],
+  ["accel","Acceleration & deceleration","The player feels like they’re skating on ice","Acceleration controls how quickly speed builds. Deceleration controls how quickly movement slows.","Tune ground acceleration, stopping distance and reversal separately from air control. Measure time to full speed and distance after release before and after.","slippery floaty controls slow stop inertia running","platform"],
+  ["collider","Collider / collision shape","The character hovers or catches on doorways","A simplified shape used for physical contact. Its bounds can differ from the visible model.","Show the collision shape over the mesh. Check the foot offset, width and step clearance, then test the narrowest doorway and a slope before altering the art.","floating feet ground hovering hitbox capsule invisible wall stuck","physics"],
+  ["rigid","Rigid body","Crates move through each other","A physics body whose shape stays fixed while forces and impacts change its movement.","Use suitable rigid bodies and simple collision shapes for movable props. Check mass, friction and bounce with a drop test, a push and a small stack.","physics objects bounce friction weight stack gravity","physics"],
+  ["ccd","Continuous collision detection (CCD)","Fast projectiles pass through thin walls","A collision method that checks motion between simulation steps to reduce tunneling.","Reproduce tunneling with the fastest projectile and thinnest wall. Try continuous collision detection or a swept shape for affected objects. Compare missed hits and physics cost.","bullet through wall high speed clipping physics","ccd rays"],
+  ["ray","Raycast / shape cast","I need to tell what the player is pointing at","A ray checks along a line. A shape cast sweeps a volume, useful when thickness matters.","Cast from the intended aim point with a collision mask that excludes the player. Check the first valid hit, an obstructed target and a miss. Use a shape cast if the projectile has width.","line trace aim shooting interaction ground check visibility","rays"],
+  ["hitbox","Hitbox & hurtbox","The sword hits before it touches me","In combat terminology the hitbox is the attacking region and the hurtbox is the region that can receive damage.","Draw hitboxes and hurtboxes over the animation. Align damage with the visible strike and verify a single swing cannot hit the same target twice unless designed to.","unfair sword range melee damage collision hit detection","combat physics"],
+  ["frames","Startup, active & recovery frames","Enemies attack without warning","Startup precedes a hit, active frames allow contact, and recovery restricts the next action afterward.","Give the enemy a readable wind-up, align active frames with weapon contact and leave a clear recovery window. Check that a player can recognize and respond to the telegraph.","unfair enemy attack animation telegraph combat windup","combat"],
+  ["hitstop","Hitstop","Attacks have no weight","A tiny pause on impact gives a player time to register a hit.","Try brief hitstop on confirmed heavy hits. Keep it local where possible, preserve buffered input and compare the impact and responsiveness with hitstop disabled.","combat feel hitlag impact punch feedback weak juicy","hit buffer"],
+  ["iframes","Invulnerability frames","I take damage every instant I touch an enemy","A limited interval during which selected damage sources cannot hurt a character.","Define a short, visible invulnerability window after damage. Test sustained contact, a second enemy and a hit just after the window expires.","iframes i frames damage spam dodge rolling","combat"]
+ ],
+ world: [
+  ["blockout","Blockout / graybox","I want to test the level before making art","A playable layout made with simple temporary shapes.","Build a graybox at player scale. Test jump distances, routes, door widths and sightlines with the actual movement controller before producing finished art.","greybox level layout prototype scale map","block"],
+  ["path","Navigation mesh (navmesh)","Enemies get stuck finding a path","A simplified surface marking walkable areas for route planning.","Visualize the navigation mesh and planned path. Check agent radius, slopes, doorways and unreachable destinations. Separate pathfinding errors from local movement issues.","npc pathfinding ai enemies navigation stuck routes","path"],
+  ["loop","Core gameplay loop","I have a game idea but it gets boring","The recurring sequence of actions and decisions that drives play.","Describe the core gameplay loop in one sentence. Build the shortest playable version, then observe what changes the player’s decision on the second and third repetition.","game design fun progression repeat reward gameplay","loop"],
+  ["tile","Tilemap & tileset","I want to paint a 2D level from reusable pieces","A tileset holds reusable art and properties. A tilemap arranges those pieces on a grid.","Separate decorative and collidable tilemap layers. Build a small test room and verify joins, corner collisions and editing with the shared tileset.","grid pixel art platformer tiles map editor","tile"],
+  ["sprite","Sprite sheet","The character jumps around between animation frames","A single image packs multiple sprite frames, each shown through its own region.","Check the sprite sheet’s frame boundaries, padding and anchor point. Align the planted foot across frames and preview the loop over a stationary grid.","jitter pixel art atlas 2d character sprites animation","sprite texture"],
+  ["parallax","Parallax scrolling","The 2D background feels flat","Layers that move at different speeds relative to the camera create a sense of distance.","Split the scenery into foreground, middle and distant parallax layers. Move distant layers more slowly and check both travel directions for seams and distracting motion.","depth background scrolling layers side scroller","parallax"]
+ ],
+ performance: [
+  ["frame","Frame time & frame pacing","The game stutters even at a high FPS","Frame time is how long one frame takes. Uneven intervals can feel choppy even at a high average rate.","Record frame times on a repeatable route. Identify the slowest spikes, compare CPU and GPU timings and report typical and 95th-percentile frame times before and after.","lag performance fps hitch frame drops slow choppy stuttering","prof timing"],
+  ["fixed","Fixed timestep","The game runs faster on a better computer","Simulation updates use a consistent time interval while rendering can run at another rate.","Separate the physics timestep from rendering. Run the same input sequence at several frame caps and compare travel distance, jump height and collision behavior.","delta time frame rate dependency fps physics tick","timing interp"],
+  ["interpolate","Physics interpolation","Moving bodies jitter between updates","Rendering blends known physics poses to smooth movement between simulation ticks.","Check whether physics interpolation removes visible jitter. Update the camera consistently, reset interpolation after teleports and check for added input delay.","choppy physics jitter camera stutter movement","interp"],
+  ["lod","Level of detail (LOD)","Faraway models are slowing the game down","A renderer can display simpler versions of a mesh when it covers fewer pixels.","Prepare LODs that preserve the silhouette. Compare triangle counts and frame time along a fixed camera path, then tune transitions to reduce visible popping.","low poly optimization distance pop in triangles performance","lod"],
+  ["frustum","Frustum culling","Off-camera objects still cost time to draw","The renderer skips objects whose bounds are outside the camera’s visible volume.","Inspect frustum culling and oversized bounds. Confirm objects outside the view stop drawing while animated parts remain visible near the frame edges.","off screen invisible performance visibility","opt"],
+  ["culling","Occlusion culling","Rooms behind solid walls are still rendered","A visibility check skips geometry hidden behind other surfaces.","Test occlusion culling in an enclosed route. Compare rendering cost with it disabled and check doors and moving objects for incorrect disappearances.","invisible blocked rooms occluder walls performance","cull opt"],
+  ["draw","Draw calls","A lot of small props make the game slow","Commands that submit geometry for rendering. Many small submissions can consume significant CPU time.","Measure draw calls and CPU render time in the busiest view. Find repeated meshes and material switches, then batch compatible objects only where profiling shows a gain.","batching cpu rendering bottleneck many objects","inst opt"],
+  ["instance","GPU instancing","I want thousands of trees or blades of grass","Repeated copies of a mesh share rendering work while using individual transforms and other values.","Try GPU instancing for repeated vegetation. Group instances spatially for culling and compare draw calls, frame time and visible variation.","forest grass batching many copies gpu performance","inst"],
+  ["overdraw","Overdraw","Smoke and transparent effects tank the frame rate","A pixel may be shaded several times when layers overlap, especially translucent ones.","Inspect overdraw in the heaviest effect. Reduce overlapping transparent area and unnecessary particles, then compare GPU frame time and the visual result at the same resolution.","particles transparent fill rate gpu smoke","opt particles"],
+  ["aa","Anti-aliasing (AA)","Diagonal edges look like stairs","Methods for reducing jagged edges and flicker caused by limited image sampling.","Compare supported anti-aliasing modes at the same render resolution. Check diagonal edges, fine railings and moving foliage for shimmer, blur and ghosting, then report GPU cost.","msaa fxaa smaa jagged pixels shimmer jaggies","aa"],
+  ["taa","Temporal anti-aliasing (TAA)","Moving objects leave ghost trails","Temporal methods reuse data from earlier frames to smooth edges. Old samples can leave trails when movement is misrepresented.","Reproduce the ghosting in motion. Compare with temporal anti-aliasing disabled, inspect motion vectors where available and tune history rejection before adding sharpening.","taa blur trail ghosting afterimage movement","aa"]
+ ],
+ ux: [
+  ["hierarchy","Visual hierarchy","Everything on the page shouts at me","Size, contrast, weight and placement help people see what matters first.","Identify the most important information and action for this page. Rebuild the visual hierarchy so each is obvious at a glance. Check the result at full size and as a thumbnail.","generic website too busy ai slop clutter focus design","frontend slop"],
+  ["cta","Call to action (CTA)","People don’t know what to click","A label or control that invites a specific next step.","Make the primary call to action describe the actual outcome. Reduce competing buttons, then verify the action reaches the promised result on mobile and desktop.","buttons vague conversion next step landing page","heuristics frontend"],
+  ["type","Type scale","The fonts look random","A small set of text sizes and line heights applied consistently to equivalent roles.","Use a coherent type scale for headings, body, captions and controls. Check long headings, comfortable line lengths and zoom before deciding which sizes to keep.","typography text font line height readable design","type wcag"],
+  ["spacing","Spacing scale","The layout looks slightly off everywhere","A reusable set of spacing values for margins, padding and gaps.","Apply a consistent spacing scale. Keep labels near their fields, separate unrelated groups and align repeated content to shared edges. Compare narrow and wide screenshots.","alignment padding margin whitespace rhythm layout design","frontend slop"],
+  ["breakpoint","Responsive breakpoint","It looks good on desktop but breaks on my phone","A width or other condition at which a layout rule changes to suit the available space.","Resize continuously to find where content stops fitting. Add a responsive breakpoint there and test just above and below it with long real text and enlarged fonts.","mobile overflow responsive design horizontal scroll tablet","responsive"],
+  ["affordance","Affordance & signifier","People can’t tell what’s clickable","An affordance is an available action. A signifier is the visible cue that suggests it.","Make interactive controls look actionable and distinguish static labels. Verify clear hover, focus, pressed and disabled feedback for mouse, touch and keyboard users.","buttons clickable cursor discoverability fake UI","heuristics"],
+  ["empty","Empty state","A new account just shows a blank page","The view shown when there is no content yet. No search matches and no saved items often need different wording.","Design separate first-use and no-results states. Explain why the view is empty and offer a relevant next step, such as creating an item or clearing a filter.","blank state zero results nothing loading dashboard","heuristics"],
+  ["focus","Focus management","Tab gets lost when I open a popup","The interface determines where keyboard input goes as controls appear or disappear.","Set an appropriate initial focus in the modal. Keep Tab and Shift+Tab inside it, support Escape and return focus to a sensible control on close. Check the visible focus ring.","accessibility keyboard tab modal dialog popup stuck","dialogues wcag"],
+  ["semantic","Semantic HTML","It works only with a mouse","Native elements convey meaning and often include built-in keyboard behavior.","Use native buttons for actions, links for navigation and associated labels for form controls. Check accessible names, keyboard activation and heading order.","screen reader accessibility keyboard labels headings a11y","access wcag"],
+  ["contrast","Contrast ratio","The gray text is hard to read","A measure of relative brightness between foreground and background.","Measure text and control contrast against actual backgrounds in each state. Fix failures against the applicable WCAG criteria and keep meaning visible without relying on color alone.","accessibility low contrast pale text color readability a11y","wcag access"],
+  ["cls","Cumulative Layout Shift (CLS)","The page jumps while loading","A metric for unexpected movement of visible elements over time.","Record layout shifts on a slow load. Reserve space for images and late content, check font changes and verify controls stay put while a user tries to click.","jumping page layout shift image loading performance","vitals"],
+  ["lcp","Largest Contentful Paint (LCP)","The main image takes forever to appear","The time until the largest eligible visible content element renders in the viewport.","Identify the actual LCP element in a representative load. Check when its resources start loading and what delays rendering, then repeat the same measurement after the fix.","slow page hero image web performance loading","vitals"],
+  ["inp","Interaction to Next Paint (INP)","Buttons feel slow even after the page loads","A responsiveness metric based on interaction delays through the next paint across a visit.","Profile a slow tap or keystroke. Separate waiting, handler work and rendering delay. Remove unnecessary work and compare the same interaction under the same conditions.","lag click responsiveness page slow keyboard","vitals"]
+ ],
+ code: [
+  ["contract","API contract","The frontend and backend expect different things","The agreed request, response and error formats exchanged between components.","Document the API contract with one real request, success response and error response using synthetic data. Align both sides and add a check for shape or status changes.","endpoint integration backend json client server mismatch","api fetch"],
+  ["persist","Persistence","My changes disappear after refresh","Keeping data beyond the current view or session. The intended lifetime and storage location matter.","Define what should survive a reload, restart or sign-in. Verify persistence by saving a test item and reopening it. If the write fails, keep the draft and show a recovery action.","local storage database lost data save reload reset","store heuristics"],
+  ["idem","Idempotency","A double click creates two orders","Repeating the same operation leaves the intended state equivalent to performing it once.","For retryable writes, use an idempotency key or equivalent server-side duplicate protection. Test a rapid double-click and a retry after a delayed response using disposable data.","duplicate retry submit twice double clicking payment form","api"],
+  ["race","Race condition","Old search results replace newer ones","The result depends on which overlapping operation finishes first.","Force two searches to finish in reverse order. Cancel obsolete requests or ignore stale results and verify that the newest query always wins, including after clearing the field.","async stale responses search bug timing out of order","fetch"],
+  ["debounce","Debouncing","Search sends a request on every keypress","Several rapid events are combined into one action after a short pause.","Debounce the expensive search request while keeping text entry immediate. Handle stale responses, clearing and Enter, then count calls during a typing burst.","delay throttle typing search input performance","debounce fetch"],
+  ["cache","Cache invalidation","The page shows old data after I edit it","A cached copy needs to be expired, replaced or refreshed when its source changes.","Trace which cached copy is stale after an edit. Invalidate or update just the affected entries and verify the list, detail view and next visit agree.","refresh outdated stale cache syncing","caching"],
+  ["transaction","Database transaction","Half the changes saved and half failed","Related database operations can succeed or roll back as one unit.","Wrap the dependent database writes in a transaction where supported. Simulate a failure between steps in a test database and confirm no partial changes remain.","atomic save rollback integrity failed data","db"],
+  ["auth","Authentication & authorization","Signing in shouldn’t mean I can edit everything","Authentication establishes identity. Authorization decides what that identity may do.","Document the allowed actions by role. Enforce them on the trusted service and add automated permission checks with synthetic accounts, including a signed-out case.","login access permission users roles privacy auth server","defense"],
+  ["fallback","Graceful degradation","One unavailable service breaks the whole app","A feature fails in a controlled way so unaffected tasks remain usable.","Simulate the optional service being unavailable. Preserve the user’s work, explain which feature is offline, offer a retry and confirm unrelated tasks still work.","fallback offline errors resilience network failure","heuristics fetch"],
+  ["mock","Mock data & test doubles","It looks finished but the numbers are fake","A mock or stub stands in for a real dependency during development or testing.","Trace the displayed values to their source. Label demo data clearly, replace unintended placeholders with the real integration where authorized and verify the empty and failure paths.","vibe coding hardcoded placeholder fake stats dummy api","tests quality"],
+  ["repro","Minimal reproduction","The bug happens only sometimes","The smallest set of inputs and steps that still demonstrates a failure.","Reduce the bug to the smallest repeatable case. Record environment, initial state, steps, expected result and actual result. Keep that case for the final verification.","debugging intermittent bug reproduce error","manual tdd"],
+  ["regress","Regression test","Every fix breaks something that used to work","A repeatable check that protects a previously working behavior.","Turn the reported failure into a regression test. Confirm it fails for the intended reason, apply the smallest fix, then rerun it and the closest neighboring checks.","broken again qa testing red green unit test","tdd tests"],
+  ["integration","Integration test","The parts pass but they don’t work together","A check that real components exchange data correctly across a boundary.","Add an integration test across the failing boundary using realistic but disposable input. Verify both the returned result and the resulting stored state, including a failure case.","end to end components api database tests","tests"],
+  ["e2e","End-to-end test (E2E)","I need proof the whole thing works","A test that follows a user through a complete task and checks the final outcome.","Run the main journey from a clean start using the real interface and test data. Confirm the final effect, reload when relevant and capture evidence of the result or the first failing step.","qa user flow smoke browser automation playwright testing","web manual tests"],
+  ["refactor","Refactoring","The code is a tangled mess","Changing internal structure while preserving observable behavior.","Cover the current behavior with targeted tests. Refactor the most confusing duplication or responsibility boundary in small steps, then compare behavior and public interfaces.","spaghetti code technical debt cleanup maintainability duplicate code vibe coding","review tests"]
+ ]
+}
+const terms = Object.entries(vocabulary).flatMap(([topic,rows])=>rows.map(([key,title,problem,meaning,body,aliases,links])=>({
+ id:'word-'+key,topic,title,problem,meaning,body,aliases,sources:links.split(' ')
+})))
+const termById=new Map(terms.map(p=>[p.id,p]))
+
+let topic='all'
+const sampleQueries=['Floating feet','Shiny plastic','Missed jumps','Page jumps']
+const commonWords=new Set('i a an the and of how you is are do does my its it from like for in under on when into over make more why look looks feel feels me want that just fix this with can what there to so too has get out up at every all some much very help please these seem seems'.split(' '))
+const wordRoots={
+ softer:'soft',soften:'soft',softness:'soft',fuzzy:'blur',glossiness:'shine',slippery:'skating',jittery:'jitter',snag:'stuck',snags:'stuck',catches:'stuck',clipping:'clip',clips:'clip',reflections:'reflection',unresponsive:'lag',hitching:'hitch',jank:'stutter',stuttery:'stutter',slows:'slow',slowly:'slow',modeling:'model',textures:'texture',texturing:'texture',shading:'shade',stretching:'stretch',stretched:'stretch',staircase:'jagged',
+ 'feet':'foot','footsteps':'foot','floating':'float','floats':'float','hovering':'hover','hovers':'hover','missing':'miss','missed':'miss','jumps':'jump','jumping':'jump','jumpy':'jitter','jumped':'jump','runs':'run','running':'run','walking':'walk','sliding':'slide','slides':'slide','disappear':'vanish','disappears':'vanish','disappearing':'vanish','vanishes':'vanish','laggy':'lag','lags':'lag','lagging':'lag','shiny':'shine','shining':'shine','glossy':'shine','jagged':'jagged','flickering':'flicker','flickers':'flicker','stutters':'stutter','stuttering':'stutter','characters':'character','objects':'object','gameplay':'game','hero':'player','avatar':'character','3d':'3d','color':'colour','grey':'gray','animations':'animation','animated':'animation','feet’s':'foot','blurry':'blur','blurs':'blur','skates':'skating','vibecoding':'vibe','edges':'edge'
+}
+function normalizeText(text){
+ return text.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim()
+}
+function wordTokens(text){
+ return [...new Set(normalizeText(text).split(' ').filter(t=>t&&!commonWords.has(t)).map(t=>wordRoots[t]||(t.length>4&&t.endsWith('s')&&!t.endsWith('ss')?t.slice(0,-1):t)))]
+}
+const searchIndex=new Map(terms.map(p=>[p.id,[p.title,p.problem,p.aliases,p.meaning,topics[p.topic][0],p.body].map(wordTokens)]))
+function wordScore(p,query,tokens=wordTokens(query)){
+ if(!query)return 1
+ if(!tokens.length)return 0
+ const fields=searchIndex.get(p.id)
+ let matches=0,score=0
+ for(const token of tokens){
+  let points=0
+  for(const [index,field] of fields.entries()){
+   const weight=[12,9,7,4,3,1][index]
+   if(field.includes(token))points=Math.max(points,weight)
+   else if(token.length>=3&&field.some(w=>w.startsWith(token)))points=Math.max(points,weight*.6)
+  }
+  if(points){matches++;score+=points}
+ }
+ if(matches<Math.max(1,Math.ceil(tokens.length*.5)))return 0
+ const q=normalizeText(query)
+ if(normalizeText(p.title).startsWith(q))score+=40
+ if(normalizeText(p.problem).includes(q)||normalizeText(p.aliases).includes(q))score+=15
+ return score+matches*18
+}
+function lookup(query,group){
+ const filtered=terms.filter(p=>group==='all'||p.topic===group)
+ if(!query)return filtered
+ const tokens=wordTokens(query)
+ const ranked=filtered.map(p=>({p,score:wordScore(p,query,tokens)})).filter(x=>x.score).sort((a,b)=>b.score-a.score)
+ const threshold=(ranked[0]?.score||0)*(tokens.length===1 ? .32 : .59)
+ return ranked.filter(x=>x.score>=threshold).map(x=>x.p)
+}
+function updateDictionaryUi(active,query,words){
+ const heading=active?'Developer dictionary':'How to talk to AI'
+ const example=$('#examples'),tabs=$('#word-tools'),matches=$('#matches')
+ $('.intro h1').textContent=heading
+ $('.intro p').textContent=active?'Describe what you see. Find the term and copy a precise request.':'Copy a prompt or stack a few to add to your message.'
+ $('.intro').classList.toggle('dictionary-intro',active)
+ search.placeholder=active?'Search a term or describe a problem...':'Search prompts or terms...'
+ search.setAttribute('aria-label',active?'Search terms and symptoms':'Search prompts')
+ example.hidden=tabs.hidden=!active
+ if(active){
+  if(!example.children.length)example.innerHTML='<span>Try</span>'+sampleQueries.map((s,i)=>'<button data-do="try-word" data-id="'+i+'">'+s+'</button>').join('')
+  if(!tabs.children.length)tabs.innerHTML=[['all',['All topics','book-a','']],...Object.entries(topics)].map(([id,[label,glyph,tone]])=>'<button class="topic-button '+tone+'" data-do="word-topic" data-id="'+id+'">'+icon(glyph)+label+'</button>').join('')
+  for(const item of tabs.children)item.setAttribute('aria-pressed',item.dataset.id===topic)
+ }
+ const defaultLabel=active?(query?'Best match':'By topic'):'Recommended'
+ $('#sort option[value=default]').textContent=defaultLabel
+ matches.hidden=true
+ if(!active&&tab==='all'&&query&&words.length){
+  matches.hidden=false
+  matches.innerHTML='<button data-do="words">'+icon('book-a')+'<strong>'+words.length+' dictionary '+(words.length===1?'match':'matches')+'</strong><span>'+words.slice(0,3).map(p=>esc(p.title)).join(' · ')+'</span>'+icon('arrow-right')+'</button>'
+ }
+ if(active&&(topic==='ux'||/\b(slop|vibe|vibecod)/i.test(query))&&!state.hidden.includes('slop')){
+  matches.hidden=false
+  matches.innerHTML='<button data-do="read" data-id="slop">'+icon('clipboard-check')+'<strong>'+esc(title(find('slop')))+'</strong><span>Check a whole site or app</span>'+icon('arrow-right')+'</button>'
+ }
+}
+function topicBadge(p){
+ const [name,glyph,tone]=topics[p.topic]
+ return '<span class="badge '+tone+'">'+icon(glyph)+name+'</span>'
+}
+function wordCard(p){
+ const demo=hasDemo(p)
+ return '<article class="word" data-prompt="'+p.id+'">'+
+ '<div class="card-top">'+topicBadge(p)+'<div>'+favBtn(p)+'</div></div>'+
+ '<button class="read" data-id="'+p.id+'" data-do="read"><span class="card-title">'+esc(p.title)+'</span>'+
+ '<span class="problem">“'+esc(p.problem)+'”</span><span class="definition">'+esc(p.meaning)+'</span></button>'+
+ '<div class="card-bottom">'+stackBtn(p)+'<div class="word-buttons">'+
+ '<button class="inspect-word" data-id="'+p.id+'" data-do="read">'+(demo?icon('sliders-horizontal')+'Demo':'Preview')+'</button>'+
+ btn('copy','Copy prompt','copy','copy',p.id)+'</div></div></article>'
+}
+function wordPreview(p){
+ const sample='<div class="preview-bar">'+topicBadge(p)+favBtn(p)+'</div><p class="quote">“'+esc(p.problem)+'”</p><p class="explain">'+esc(p.meaning)+'</p>'
+ const prompt='<div class="request"><h3>What to ask '+esc(state.agent)+'</h3><div class="verbatim">'+esc(p.body)+'</div></div>'
+ const related='<div class="notes"><h3>Further reading</h3>'+p.sources.map(k=>linkTo(k)).join('')+'</div>'
+ show('read',p.title,sample+demoMarkup(p)+prompt+related,btn('word-save','Customize','pencil','quiet',p.id)+'<div class="grow"></div>'+stackBtn(p)+btn('copy','Copy','copy','dark',p.id),'wide')
+ editingId=p.id
+ if(hasDemo(p)){
+  const slider=$('#demo-input')
+  slider.oninput=()=>updateDiagram(p,Number(slider.value))
+  slider.oninput()
+ }
+}
+// Interactive illustrations explain relationships. Values are examples, not engine presets.
+const demos={
+ contact:['Contact shadow strength',80,'Watch the dark area under the ball anchor it to the floor.'],
+ bias:['Gap under the object',32,'An exaggerated gap illustrates the detached shadow that too much bias can cause.'],
+ penumbra:['Shadow softness',38,'Compare the edge of the cast shadow while the contact point stays dark.'],
+ rough:['Roughness',25,'Watch the same highlight spread out as the surface gets rougher.'],
+ fov:['Horizontal field of view',50,'Top view of a camera. A wider angle fits more objects in the frame from the same position.'],
+ coyote:['Delay after leaving the ledge',38,'This example allows a jump for 100 ms after leaving the ground.'],
+ buffer:['Time before landing',32,'This example remembers a jump pressed up to 100 ms before landing.'],
+ mesh:['Segments around the ring',42,'Each line is an edge. The triangles approximate a curved surface.'],
+ vertex:['Segments around the ring',20,'Dots mark vertices. Three edges enclose each triangle in this mesh.'],
+ lod:['Camera distance',60,'As distance increases, fewer triangles can describe the same object at a smaller screen size.']
+}
+function hasDemo(p){return Object.hasOwn(demos,p.id.slice(5))}
+function demoMarkup(p){
+ if(!hasDemo(p))return ''
+ const [name,value,caption]=demos[p.id.slice(5)]
+ return '<div class="demobox"><div id="diagram" aria-hidden="true"></div><label for="demo-input">'+name+'<output id="demo-value" for="demo-input"></output></label><input id="demo-input" type="range" min="0" max="100" value="'+value+'"><p>'+caption+'</p></div>'
+}
+function updateDiagram(p,v){
+ const mode=p.id.slice(5),t=v/100
+ let art='',result=''
+ if(['mesh','vertex','lod'].includes(mode)){
+  const n=mode==='lod'?(v<25?32:v<54?16:v<77?10:6):5+Math.round(t*19)
+  const radius=mode==='lod'?63-45*t:57
+  const points=Array.from({length:n},(_,i)=>[240+radius*Math.cos(i*2*Math.PI/n),75+radius*Math.sin(i*2*Math.PI/n)])
+  art='<polygon fill="#ffe16d" stroke="#383420" stroke-width="2" points="'+points.map(pt=>pt.join(',')).join(' ')+'"/>'+points.map(([x,y])=>'<path d="M240 75 L'+x+' '+y+'" stroke="#705621" stroke-width="1.1"/><circle cx="'+x+'" cy="'+y+'" r="2.7" fill="#292819"/>').join('')+'<circle cx="240" cy="75" r="3"/>'
+  result=n+' triangles'
+ }else if(mode==='fov'){
+  const degrees=30+Math.round(90*t),span=118*Math.tan(degrees*Math.PI/360)
+  art='<path d="M240 137 L'+(240-span)+' 19 H'+(240+span)+' Z" fill="#ffe99a" stroke="#956e15" stroke-width="1.8"/><circle cx="240" cy="137" r="7"/>'
+  for(let i=-4;i<=4;i++)art+='<circle cx="'+(240+i*42)+'" cy="32" r="11" fill="'+(Math.abs(i*42)<span*105/118?'#26271f':'#bcbdb7')+'"/>'
+  result=degrees+'°'
+ }else if(['coyote','buffer'].includes(mode)){
+  const late=mode==='coyote',x=late?80+320*t:400-320*t,ground=late?80:400
+  const success=v<=50
+  result=(v*2)+' ms · '+(success?'Jump accepted':'Outside window')
+  art='<g font-family="DM Sans, sans-serif" font-size="16" text-anchor="middle"><path d="M55 83 H425" stroke="#b5b6b1" stroke-width="4"/><rect x="'+(late?80:240)+'" y="71" width="160" height="24" fill="#93d9af" rx="5"/><path d="M'+ground+' 55v50" stroke="#29281d" stroke-width="2"/><circle cx="'+x+'" cy="83" r="9" fill="'+(success?'#12633c':'#b83d24')+'" stroke="white" stroke-width="2"/><text x="'+x+'" y="40">Jump press</text><text x="'+ground+'" y="129">'+(late?'Left ledge':'Landing')+'</text><text x="240" y="129">100 ms</text></g>'
+ }else{
+  const gap=mode==='bias'?t*85:0,blur=mode==='penumbra'?1+11*t:6
+  const darkness=mode==='contact'?t:mode==='bias'?0:.75
+  const shine=mode==='rough'?5+38*t:12
+  const x=mode==='bias'?168:211
+  result=mode==='rough'?t.toFixed(2):v+'%'
+  art='<defs><radialGradient id="ball" cx=".28" cy=".21" r=".78"><stop stop-color="#ffed96"/><stop offset=".65" stop-color="#ffcd26"/><stop offset="1" stop-color="#c08204"/></radialGradient><radialGradient id="shine"><stop stop-color="white" stop-opacity="'+(1.05-shine/68)+'"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient><filter id="soft" x="-60%" y="-200%" width="220%" height="500%"><feGaussianBlur stdDeviation="'+blur+'"/></filter></defs><path d="M0 88H480V150H0Z" fill="#e8e8df"/><ellipse cx="'+(x+68+gap)+'" cy="119" rx="82" ry="11" fill="#534e39" opacity=".36" filter="url(#soft)"/><ellipse cx="'+x+'" cy="119" rx="33" ry="6" fill="#30240f" opacity="'+darkness+'" filter="url(#soft)"/><circle cx="'+x+'" cy="68" r="51" fill="url(#ball)"/><circle cx="'+(x-16)+'" cy="48" r="'+shine+'" fill="url(#shine)"/>'
+ }
+ $('#diagram').innerHTML='<svg viewBox="0 0 480 150" xmlns="http://www.w3.org/2000/svg">'+art+'</svg>'
+ $('#demo-value').textContent=result
+ $('#demo-input').setAttribute('aria-valuetext',result)
+}
 
 const $ = (query)=>document.querySelector(query)
 const $$ = (query)=>[...document.querySelectorAll(query)]
@@ -1059,13 +1663,13 @@ const key='prompt-bank:1'
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const icon=n=>'<svg class="i" aria-hidden="true"><use href="#i-'+n+'"/></svg>'
 const dialog=$('#modal'),menu=$('#menu'),search=$('#q')
-const navs={all:['All prompts','layout-grid'],fav:['Favorites','star'],mine:['My prompts','user-round'],recent:['Recently used','clock-3']}
+const navs={all:['All prompts','layout-grid'],dictionary:['Dictionary','book-a'],fav:['Favorites','star'],mine:['My prompts','user-round'],recent:['Recently used','clock-3']}
 const initial=()=>({agent:'Codex',view:'grid',sort:'default',items:[],hidden:[],stars:[],recent:[],stack:[],goal:''})
 const catEntries=Object.entries(categories)
 let state=initial(),tab='all',noticeTimer,unable=false,older='',activeModal='',editingId='',returnTo='',dirty=false
 function validate(data){
  if(!data || !Array.isArray(data.items)|| !['Codex','Claude Code'].includes(data.agent)||!['grid','list'].includes(data.view)||!['default','recent','edited','az'].includes(data.sort)||typeof data.goal!=='string'||data.goal.length>30000)throw Error()
- const out=initial(), ids=new Set(starterById.keys()),seen=new Set()
+ const out=initial(), ids=new Set([...starterById.keys(),...termById.keys()]),seen=new Set()
  for(const x of data.items){
   if(!x||typeof x.id!=='string'||(!starterById.has(x.id)&&!/^user-[a-z0-9-]+$/.test(x.id))||seen.has(x.id)||!Object.hasOwn(categories,x.cat)||typeof x.cat!=='string'||typeof x.title!=='string'||!x.title.trim()||x.title.length>120||typeof x.body!=='string'||!x.body.trim()||x.body.length>40000)throw Error()
   out.items.push({id:x.id,title:x.title,body:x.body,cat:x.cat,edited:Number.isFinite(x.edited)?x.edited:0})
@@ -1103,7 +1707,7 @@ function allItems(){
  const edited=new Set(state.items.map(p=>p.id))
  return [...state.items,...originals.filter(p=>!edited.has(p.id))]
 }
-const find=id=>state.items.find(p=>p.id===id)||starterById.get(id)
+const find=id=>state.items.find(p=>p.id===id)||starterById.get(id)||termById.get(id)
 const toggle=(arr,id)=>arr.includes(id)?arr.filter(x=>x!==id):[...arr,id]
 const isMine=p=>state.items.some(x=>x.id===p.id)
 const label=cat=>categories[cat][0]
@@ -1135,6 +1739,7 @@ function stackBtn(p){
  return '<button class="add" data-id="'+p.id+'" data-do="add" aria-pressed="'+added+'">'+icon(added?'check':'plus')+(added?'In stack':'Add to stack')+'</button>'
 }
 function card(p){
+ if(p.topic)return wordCard(p)
  const pinned=p.id===pinnedId
  const tag=pinned?'<span class="badge pin-label">'+icon('pin')+'Pinned</span>':badge(p.cat)
  return '<article class="'+(pinned?'pinned':'')+'" data-prompt="'+p.id+'">'+
@@ -1144,9 +1749,10 @@ function card(p){
 }
 function selectItems(list,id){
  if(id==='all')return list
+ if(id==='dictionary')return terms
  if(id==='mine')return list.filter(isMine)
- if(id==='recent')return state.recent.map(i=>list.find(p=>p.id===i)).filter(Boolean)
- if(id==='fav')return list.filter(p=>state.stars.includes(p.id))
+ if(id==='recent')return state.recent.map(i=>termById.get(i)||list.find(p=>p.id===i)).filter(Boolean)
+ if(id==='fav')return [...list,...terms].filter(p=>state.stars.includes(p.id))
  return list.filter(p=>p.cat===id)
 }
 function navRow(list,[id,[name,glyph,color]]){
@@ -1163,10 +1769,16 @@ function paintNav(){
 }
 const keywords={tools:'full access computer software programs install permission download laptop browser chrome',independent:'double check double-check second opinion fresh eyes feedback review peer subagent sub-agent audit',skills:'plugins install discover find',auto:'autonomy independent do it yourself continue permission',browserqa:'qa user journey playwright',a11y:'wcag accessibility',sources:'references citations fact check',bug:'debug debugging error',newchat:'independent review',reviewcode:'pull request pr',voice:'humanize',short:'concise',speed:'fast performance',reader:'feedback',dual:'independent reviewers'}
 function draw(){
+ const browsing=tab==='dictionary'
  const terms=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean)
  let list=selectItems(allItems().filter(p=>!state.hidden.includes(p.id)),tab)
- if(terms.length)list=list.filter(p=>{
-  const hay=[title(p),body(p),label(p.cat),p.tip||'',keywords[p.id]||''].join(' ').toLowerCase()
+ const query=search.value.trim()
+ const words=browsing||(query&&tab==='all')?lookup(query,browsing?topic:'all'):[]
+ updateDictionaryUi(browsing,query,words)
+ if(browsing)list=words
+ else if(terms.length)list=list.filter(p=>{
+  if(p.topic)return wordScore(p,query)>0
+  const hay=[title(p),body(p),label(p.cat),p.tip||'',keywords[p.id]||'',p.id==='slop'?'vibe-coded vibe coded vibecoding ai generated generic template':''].join(' ').toLowerCase()
   return terms.every(t=>hay.includes(t))
  })
  const sort=state.sort
@@ -1179,11 +1791,16 @@ function draw(){
  $('#sort').value=sort
  $('#sortLabel').textContent=sort==='default'&&tab==='recent'?'Recently used':$('#sort').selectedOptions[0].textContent
  $('#total').textContent=list.length
- $('#heading').textContent=terms.length&&tab==='all'?'Search results':(navs[tab]||categories[tab])[0]
+ $('#heading').textContent=browsing?(query?'Matching terms':topic==='all'?'All terms':topics[topic][0]):terms.length&&tab==='all'?'Search results':(navs[tab]||categories[tab])[0]
  $('.search button').hidden=!search.value
  $('kbd').hidden=!!search.value
- $('#collection').className=state.view
+ $('#collection').className=state.view+(browsing?' dictionary':'')
  if(!list.length){
+  if(browsing){
+   $('#collection').innerHTML='<div class="empty">'+icon('search')+'<h3>No matching terms</h3><p>Try a shorter description, a synonym or a different topic.</p>'+btn('word-reset','Show all terms','book-a')+'</div>'
+   return
+  }
+  if(tab==='all'&&words.length){$('#collection').innerHTML=words.slice(0,4).map(wordCard).join('');return}
   let [heading,note,action,caption]=terms.length?['No matching prompts','Try a shorter search or clear the keywords.','clear','Clear search']:({
    fav:['Keep your go-to prompts here','Select the star on any prompt to favorite it.','home','Browse all prompts'],
    mine:['Save your first prompt','Create a prompt or edit one from the library.','new','New prompt'],
@@ -1209,6 +1826,7 @@ function closeMobile(){
  $('#page').inert=false
 }
 function go(id,clear=true){
+ if(id!==tab)topic='all'
  tab=id
  if(clear)search.value=''
  closeMobile()
@@ -1242,6 +1860,7 @@ function linkTo(id,full=false){
  return '<div class="source"><a rel="noopener noreferrer" target="_blank" href="'+esc(url)+'">'+esc(author)+' · '+esc(name)+icon('external-link')+'</a>'+(full?'<p>'+esc(desc)+'</p>':'')+'</div>'
 }
 function preview(p){
+ if(p.topic)return wordPreview(p)
  const related=p.sources?'<div class="notes"><h3>When to use it</h3><p>'+esc(p.tip)+'</p><h3>Further reading</h3>'+p.sources.map(k=>linkTo(k)).join('')+'</div>':''
  const text='<div class="preview-bar">'+badge(p.cat)+favBtn(p)+'</div><div class="verbatim">'+highlight(p.body)+'</div>'+related
  show('read',title(p),text,btn('edit','Edit','pencil','quiet',p.id)+'<div class="grow"></div>'+stackBtn(p)+btn('copy','Copy','copy','dark',p.id))
@@ -1252,7 +1871,7 @@ function edit(p=null,duplicate=false,combined=''){
  returnTo=combined?'stack':''
  const name=p?(duplicate?'Copy of ':'')+title(p):''
  const text=combined||(p?body(p):'')
- const category=p?.cat||(categories[tab]?tab:'general')
+ const category=p?.cat||(p?.topic?(p.topic==='ux'?'website':p.topic==='code'?'coding':'general'):categories[tab]?tab:'general')
  const form='<form id="editor">'+
  '<label>Title<input type="text" maxlength="120" id="name" required placeholder="Give your prompt a name" value="'+esc(name.slice(0,120))+'"></label>'+
  '<label>Category<select id="category">'+catEntries.map(([k,[n]])=>'<option value="'+k+'" '+(category===k?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
@@ -1332,6 +1951,9 @@ function stackWarnings(){
  return out.map(t=>'<p class="conflict">'+icon('triangle-alert')+t+'</p>').join('')
 }
 const presets=[
+ ['Review an AI-built website','website',['slop','independent']],
+ ['Ground a floating character','design',['word-collider','word-ik','word-contact']],
+ ['Improve game materials','design',['word-pbr','word-rough','word-probe']],
  ['Everyday assistant','permission',['tools','auto']],
  ['Design with a second opinion','design',['direction','visual']],
  ['Website checkup','website',['responsive','browserqa','a11y']],
@@ -1374,13 +1996,14 @@ function guide(){
  show('guide','Guide & sources',
  '<div class="notes guide"><h3>Start with the task</h3><p>Say what you want and what a good result looks like. Copy a single prompt after your request, or use <strong>Add to stack</strong> to combine a few. Open Stack to arrange them, add your request and preview exactly what will be copied.</p>'+
  '<div class="example"><strong>Try it on a website</strong><p>“Fix the sign-up form so a failed submission keeps what I typed.”</p><p>Add <strong>Test in a real browser</strong> for a working demonstration. If the change matters, add <strong>Independent review</strong> for another set of eyes.</p>'+btn('recipe','Add both to stack','layers','outline')+'</div>'+
- '<h3>Switch agents</h3><p>Pick Codex or Claude Code at the top. The switch changes the name in prompts, including your own, and in the copied stack. It doesn’t connect to an agent or send your text anywhere.</p>'+
+ '<h3>Find the right word</h3><p>Choose <strong>Dictionary</strong> and describe a symptom such as “floating feet” or “the glass looks wrong.” The search uses local keywords and synonyms. Compare the definitions, open a term to preview its prompt and check the linked references. Use Customize to save your own version. Sliders are illustrations, and the values are examples.</p>'+
+ '<h3>Switch agents</h3><p>Pick Codex or Claude Code at the top. The switch changes the name in prompts, including your own, and in the copied stack. Dictionary instructions work with either agent. The app doesn’t connect to an agent or send your text anywhere.</p>'+
  '<h3>Choose how much access to allow</h3><p><strong>Look, don’t touch</strong> asks for inspection only. <strong>Work in this project only</strong> allows local edits and checks. <strong>Tools &amp; laptop access</strong> also allows relevant apps and trusted installs, with approval for higher-impact actions.</p><p>These are instructions. Actual access depends on the agent, connected tools, approval settings and operating system. Set restrictions in the product when they need to be enforced. Keep passwords and private details out of saved prompts.</p>'+
  linkTo('permissions')+linkTo('rules')+
  '<h3>Get a genuine second opinion</h3><p>Use <strong>Independent review</strong> to ask for a separate read-only agent. Supply the brief and the actual result. Let the reviewer find issues before hearing the author’s verdict. Then have the author verify and fix them. Subagents can use extra time and tokens, and may use the same model.</p><p>If delegation isn’t available, open a fresh chat and send the original request, the work and <strong>Review without editing</strong>. Bring verified findings back to the original chat. A self-check is useful but has less independence.</p>'+
  linkTo('agents')+linkTo('sub')+
  '<h3>Keep useful instructions</h3><p>Try one prompt on a typical task and check whether the outcome improves. Edit it for your workflow or save a whole stack as one new prompt. Press <kbd>/</kbd> to search and <kbd>Esc</kbd> to close a window.</p>'+
- '<h3>Research library</h3><p>These '+originals.length+' original prompts adapt ideas from the following '+Object.keys(references).length+' sources. The order highlights useful starting points. Effectiveness varies with the task, model and tools available.</p>'+
+ '<h3>Research library</h3><p>These '+originals.length+' original prompts and '+terms.length+' dictionary entries draw on the following '+Object.keys(references).length+' sources. Some features depend on the engine, version and target hardware. The order highlights useful starting points.</p>'+
  Object.keys(references).map(k=>linkTo(k,true)).join('')+'</div>','','wide')
 }
 function backup(){
@@ -1442,6 +2065,11 @@ document.addEventListener('click',event=>{
  if(menu.matches(':popover-open')&&action!=='more')menu.hidePopover()
  if(el.closest('#toast'))$('#toast').hidden=true
  switch(action){
+ case 'words':go('dictionary',false);break
+ case 'word-topic':topic=id;draw();$('#word-tools [aria-pressed=true]')?.focus({preventScroll:true});break
+ case 'word-reset':topic='all';go('dictionary');break
+ case 'try-word':topic='all';search.value=sampleQueries[id];draw();search.focus();break
+ case 'word-save':edit(p,true);$('#name').value=title(p);break
  case 'tab':go(id);break
  case 'home':go('all');break
  case 'allsearch':go('all',false);break
@@ -1455,7 +2083,7 @@ document.addEventListener('click',event=>{
  case 'read':preview(p);break
  case 'favorite':
   state.stars=toggle(state.stars,id);save()
-  if(activeModal==='read')$('.preview-bar').innerHTML=badge(p.cat)+favBtn(p)
+  if(activeModal==='read')$('.preview-bar').innerHTML=(p.topic?topicBadge(p):badge(p.cat))+favBtn(p)
   else document.querySelector('article[data-prompt="'+id+'"] [data-do="favorite"]')?.focus({preventScroll:true})
   break
  case 'more':actions(el,p);break

@@ -1,12 +1,32 @@
 # How to Talk to AI
 
-An offline prompt library for Codex and Claude Code. Search 91 prompts across nine categories, save your own, or combine a few instructions into a single message.
+An offline prompt library for Codex and Claude Code. Search 92 prompts across nine categories, explore 128 developer terms, save your own prompts or combine a few instructions into a single message.
 
-**[Read the pinned general-purpose prompt](ultimate-prompt.txt)** · **[Get the offline app](How%20to%20Talk%20to%20AI.html)**
+**[Get the offline app](How%20to%20Talk%20to%20AI.html)** · **[Developer dictionary](DICTIONARY.md)** · **[Website and app audit](ai-slop-audit.txt)** · **[General-purpose prompt](ultimate-prompt.txt)**
 
 To use the app, follow the file link above, choose **Download raw file** on GitHub, then open the downloaded HTML file in a modern browser. Everything the app needs is in that one file. The links under **Guide & sources** open external pages when you choose them.
 
 ![Prompt Bank with the general-purpose prompt pinned above the library](preview.png)
+
+## Describe the problem in your own words
+
+Open **Dictionary** and search for a symptom or technical term. Each entry includes a short definition, a request you can copy and further reading. The search uses local keywords and synonyms. No AI account or network connection is needed.
+
+| Try searching for | What to look at |
+| --- | --- |
+| Floating feet | Foot IK, contact shadows and collider alignment |
+| Shiny plastic | Roughness and material inputs |
+| Reflections disappearing | Screen-space reflections and fallback probes |
+| Missed jumps | Coyote time and input buffering |
+| Page jumps | Cumulative Layout Shift |
+
+Select **Demo** on any of ten illustrated entries to change the example with a slider. Choose **Preview** or the title on any entry to inspect the exact instruction. Star it, customize a copy or combine it with a library prompt using **Add to stack**.
+
+![Developer dictionary with topic filters and plain-language examples](dictionary-preview.png)
+
+## Check an AI-built site or app
+
+The **AI slop & vibe coding audit** asks the agent to inspect the rendered product and implementation, test real user journeys with disposable data, and rank findings by impact. It covers generic design choices, unsupported claims, dead controls, error recovery, responsive layout, accessibility, performance and code quality. It asks for evidence before changes and a repeat of the affected checks afterward.
 
 ## A quick first run
 
@@ -32,4 +52,4 @@ Backups include custom prompts, favorites, the current stack and draft text. The
 
 ## Source
 
-The editable source is in `src`. To rebuild with Node.js, run `npm ci` and then `npm run build`. The build checks prompt IDs and references, embeds fonts, icons and application code in the HTML, and exports the pinned prompt as plain text. Keep built-in prompt IDs stable so existing favorites, edits and stacks survive future builds. Credits and license notices are in **Settings & backup**.
+The editable source is in `src`. To rebuild with Node.js, run `npm ci` and then `npm run build`. The build checks IDs and references, embeds fonts, icons and application code in the HTML, and exports the dictionary and two standalone prompts. Keep built-in IDs stable so existing favorites, edits and stacks survive future builds. Credits and license notices are in **Settings & backup**.

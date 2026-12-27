@@ -1,0 +1,13 @@
+Codex, audit this site or app for the common problems people call “AI slop” or “vibe coding.” Start with the intended audience, the main job and what a successful outcome looks like. Run the actual product, inspect the implementation where available and capture the starting state. Judge design choices by their effect on the user. Preserve deliberate brand choices and working behavior.
+
+1. Visual design. Check hierarchy, typography, alignment, spacing, contrast and consistency. Flag interchangeable hero sections, repetitive card grids, decorative gradients, badge clutter, gratuitous animation and stock imagery only where they obscure the content or make this product feel generic. Recommend a concrete replacement grounded in the product.
+
+2. Content and trust. Check vague copy, filler, repeated claims, fake testimonials, invented metrics, placeholder assets and misleading success messages. Trace important claims to evidence. Remove or label unsupported material without making up replacements.
+
+3. Real behavior. With disposable data, follow the main journey end to end. Try navigation, buttons, forms, search, filters, back, refresh and reopening. Verify the actual outcome and saved state. Test empty, loading, invalid, slow, offline and failed states, double submissions and recovery. Look for dead controls, mock integrations and lost input.
+
+4. Usability. Try narrow mobile, desktop, widths in between, zoom and long content. Check overflow, touch targets, keyboard navigation, focus, labels, screen reader semantics, contrast and reduced motion. Check console and network errors. Measure loading, responsiveness and layout shifts where possible.
+
+5. Implementation. Check for hardcoded demo data, duplicated logic, brittle state, stale requests, missing validation, unhandled errors, unnecessary dependencies and missing tests. Review how sensitive data, configuration and server-side permissions are handled. Keep secrets out of the report. Stay within authorized test environments and avoid real transactions.
+
+Rank confirmed issues by user impact. For each, show the screen or file, how to reproduce it, evidence and the smallest useful fix. Separate defects from design preferences. If edits are in scope, fix the highest-impact problems, add targeted regression checks and rerun the same flows. Show before-and-after evidence and explicitly list anything unavailable or untested.

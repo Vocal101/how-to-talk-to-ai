@@ -4,13 +4,13 @@ const key='prompt-bank:1'
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const icon=n=>'<svg class="i" aria-hidden="true"><use href="#i-'+n+'"/></svg>'
 const dialog=$('#modal'),menu=$('#menu'),search=$('#q')
-const navs={all:['All prompts','layout-grid'],fav:['Favorites','star'],mine:['My prompts','user-round'],recent:['Recently used','clock-3']}
+const navs={all:['All prompts','layout-grid'],dictionary:['Dictionary','book-a'],fav:['Favorites','star'],mine:['My prompts','user-round'],recent:['Recently used','clock-3']}
 const initial=()=>({agent:'Codex',view:'grid',sort:'default',items:[],hidden:[],stars:[],recent:[],stack:[],goal:''})
 const catEntries=Object.entries(categories)
 let state=initial(),tab='all',noticeTimer,unable=false,older='',activeModal='',editingId='',returnTo='',dirty=false
 function validate(data){
  if(!data || !Array.isArray(data.items)|| !['Codex','Claude Code'].includes(data.agent)||!['grid','list'].includes(data.view)||!['default','recent','edited','az'].includes(data.sort)||typeof data.goal!=='string'||data.goal.length>30000)throw Error()
- const out=initial(), ids=new Set(starterById.keys()),seen=new Set()
+ const out=initial(), ids=new Set([...starterById.keys(),...termById.keys()]),seen=new Set()
  for(const x of data.items){
   if(!x||typeof x.id!=='string'||(!starterById.has(x.id)&&!/^user-[a-z0-9-]+$/.test(x.id))||seen.has(x.id)||!Object.hasOwn(categories,x.cat)||typeof x.cat!=='string'||typeof x.title!=='string'||!x.title.trim()||x.title.length>120||typeof x.body!=='string'||!x.body.trim()||x.body.length>40000)throw Error()
   out.items.push({id:x.id,title:x.title,body:x.body,cat:x.cat,edited:Number.isFinite(x.edited)?x.edited:0})
@@ -48,7 +48,7 @@ function allItems(){
  const edited=new Set(state.items.map(p=>p.id))
  return [...state.items,...originals.filter(p=>!edited.has(p.id))]
 }
-const find=id=>state.items.find(p=>p.id===id)||starterById.get(id)
+const find=id=>state.items.find(p=>p.id===id)||starterById.get(id)||termById.get(id)
 const toggle=(arr,id)=>arr.includes(id)?arr.filter(x=>x!==id):[...arr,id]
 const isMine=p=>state.items.some(x=>x.id===p.id)
 const label=cat=>categories[cat][0]
@@ -80,6 +80,7 @@ function stackBtn(p){
  return '<button class="add" data-id="'+p.id+'" data-do="add" aria-pressed="'+added+'">'+icon(added?'check':'plus')+(added?'In stack':'Add to stack')+'</button>'
 }
 function card(p){
+ if(p.topic)return wordCard(p)
  const pinned=p.id===pinnedId
  const tag=pinned?'<span class="badge pin-label">'+icon('pin')+'Pinned</span>':badge(p.cat)
  return '<article class="'+(pinned?'pinned':'')+'" data-prompt="'+p.id+'">'+
@@ -89,9 +90,10 @@ function card(p){
 }
 function selectItems(list,id){
  if(id==='all')return list
+ if(id==='dictionary')return terms
  if(id==='mine')return list.filter(isMine)
- if(id==='recent')return state.recent.map(i=>list.find(p=>p.id===i)).filter(Boolean)
- if(id==='fav')return list.filter(p=>state.stars.includes(p.id))
+ if(id==='recent')return state.recent.map(i=>termById.get(i)||list.find(p=>p.id===i)).filter(Boolean)
+ if(id==='fav')return [...list,...terms].filter(p=>state.stars.includes(p.id))
  return list.filter(p=>p.cat===id)
 }
 function navRow(list,[id,[name,glyph,color]]){
@@ -108,10 +110,16 @@ function paintNav(){
 }
 const keywords={tools:'full access computer software programs install permission download laptop browser chrome',independent:'double check double-check second opinion fresh eyes feedback review peer subagent sub-agent audit',skills:'plugins install discover find',auto:'autonomy independent do it yourself continue permission',browserqa:'qa user journey playwright',a11y:'wcag accessibility',sources:'references citations fact check',bug:'debug debugging error',newchat:'independent review',reviewcode:'pull request pr',voice:'humanize',short:'concise',speed:'fast performance',reader:'feedback',dual:'independent reviewers'}
 function draw(){
+ const browsing=tab==='dictionary'
  const terms=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean)
  let list=selectItems(allItems().filter(p=>!state.hidden.includes(p.id)),tab)
- if(terms.length)list=list.filter(p=>{
-  const hay=[title(p),body(p),label(p.cat),p.tip||'',keywords[p.id]||''].join(' ').toLowerCase()
+ const query=search.value.trim()
+ const words=browsing||(query&&tab==='all')?lookup(query,browsing?topic:'all'):[]
+ updateDictionaryUi(browsing,query,words)
+ if(browsing)list=words
+ else if(terms.length)list=list.filter(p=>{
+  if(p.topic)return wordScore(p,query)>0
+  const hay=[title(p),body(p),label(p.cat),p.tip||'',keywords[p.id]||'',p.id==='slop'?'vibe-coded vibe coded vibecoding ai generated generic template':''].join(' ').toLowerCase()
   return terms.every(t=>hay.includes(t))
  })
  const sort=state.sort
@@ -124,11 +132,16 @@ function draw(){
  $('#sort').value=sort
  $('#sortLabel').textContent=sort==='default'&&tab==='recent'?'Recently used':$('#sort').selectedOptions[0].textContent
  $('#total').textContent=list.length
- $('#heading').textContent=terms.length&&tab==='all'?'Search results':(navs[tab]||categories[tab])[0]
+ $('#heading').textContent=browsing?(query?'Matching terms':topic==='all'?'All terms':topics[topic][0]):terms.length&&tab==='all'?'Search results':(navs[tab]||categories[tab])[0]
  $('.search button').hidden=!search.value
  $('kbd').hidden=!!search.value
- $('#collection').className=state.view
+ $('#collection').className=state.view+(browsing?' dictionary':'')
  if(!list.length){
+  if(browsing){
+   $('#collection').innerHTML='<div class="empty">'+icon('search')+'<h3>No matching terms</h3><p>Try a shorter description, a synonym or a different topic.</p>'+btn('word-reset','Show all terms','book-a')+'</div>'
+   return
+  }
+  if(tab==='all'&&words.length){$('#collection').innerHTML=words.slice(0,4).map(wordCard).join('');return}
   let [heading,note,action,caption]=terms.length?['No matching prompts','Try a shorter search or clear the keywords.','clear','Clear search']:({
    fav:['Keep your go-to prompts here','Select the star on any prompt to favorite it.','home','Browse all prompts'],
    mine:['Save your first prompt','Create a prompt or edit one from the library.','new','New prompt'],
@@ -154,6 +167,7 @@ function closeMobile(){
  $('#page').inert=false
 }
 function go(id,clear=true){
+ if(id!==tab)topic='all'
  tab=id
  if(clear)search.value=''
  closeMobile()
@@ -187,6 +201,7 @@ function linkTo(id,full=false){
  return '<div class="source"><a rel="noopener noreferrer" target="_blank" href="'+esc(url)+'">'+esc(author)+' · '+esc(name)+icon('external-link')+'</a>'+(full?'<p>'+esc(desc)+'</p>':'')+'</div>'
 }
 function preview(p){
+ if(p.topic)return wordPreview(p)
  const related=p.sources?'<div class="notes"><h3>When to use it</h3><p>'+esc(p.tip)+'</p><h3>Further reading</h3>'+p.sources.map(k=>linkTo(k)).join('')+'</div>':''
  const text='<div class="preview-bar">'+badge(p.cat)+favBtn(p)+'</div><div class="verbatim">'+highlight(p.body)+'</div>'+related
  show('read',title(p),text,btn('edit','Edit','pencil','quiet',p.id)+'<div class="grow"></div>'+stackBtn(p)+btn('copy','Copy','copy','dark',p.id))
@@ -197,7 +212,7 @@ function edit(p=null,duplicate=false,combined=''){
  returnTo=combined?'stack':''
  const name=p?(duplicate?'Copy of ':'')+title(p):''
  const text=combined||(p?body(p):'')
- const category=p?.cat||(categories[tab]?tab:'general')
+ const category=p?.cat||(p?.topic?(p.topic==='ux'?'website':p.topic==='code'?'coding':'general'):categories[tab]?tab:'general')
  const form='<form id="editor">'+
  '<label>Title<input type="text" maxlength="120" id="name" required placeholder="Give your prompt a name" value="'+esc(name.slice(0,120))+'"></label>'+
  '<label>Category<select id="category">'+catEntries.map(([k,[n]])=>'<option value="'+k+'" '+(category===k?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
@@ -277,6 +292,9 @@ function stackWarnings(){
  return out.map(t=>'<p class="conflict">'+icon('triangle-alert')+t+'</p>').join('')
 }
 const presets=[
+ ['Review an AI-built website','website',['slop','independent']],
+ ['Ground a floating character','design',['word-collider','word-ik','word-contact']],
+ ['Improve game materials','design',['word-pbr','word-rough','word-probe']],
  ['Everyday assistant','permission',['tools','auto']],
  ['Design with a second opinion','design',['direction','visual']],
  ['Website checkup','website',['responsive','browserqa','a11y']],
@@ -319,13 +337,14 @@ function guide(){
  show('guide','Guide & sources',
  '<div class="notes guide"><h3>Start with the task</h3><p>Say what you want and what a good result looks like. Copy a single prompt after your request, or use <strong>Add to stack</strong> to combine a few. Open Stack to arrange them, add your request and preview exactly what will be copied.</p>'+
  '<div class="example"><strong>Try it on a website</strong><p>“Fix the sign-up form so a failed submission keeps what I typed.”</p><p>Add <strong>Test in a real browser</strong> for a working demonstration. If the change matters, add <strong>Independent review</strong> for another set of eyes.</p>'+btn('recipe','Add both to stack','layers','outline')+'</div>'+
- '<h3>Switch agents</h3><p>Pick Codex or Claude Code at the top. The switch changes the name in prompts, including your own, and in the copied stack. It doesn’t connect to an agent or send your text anywhere.</p>'+
+ '<h3>Find the right word</h3><p>Choose <strong>Dictionary</strong> and describe a symptom such as “floating feet” or “the glass looks wrong.” The search uses local keywords and synonyms. Compare the definitions, open a term to preview its prompt and check the linked references. Use Customize to save your own version. Sliders are illustrations, and the values are examples.</p>'+
+ '<h3>Switch agents</h3><p>Pick Codex or Claude Code at the top. The switch changes the name in prompts, including your own, and in the copied stack. Dictionary instructions work with either agent. The app doesn’t connect to an agent or send your text anywhere.</p>'+
  '<h3>Choose how much access to allow</h3><p><strong>Look, don’t touch</strong> asks for inspection only. <strong>Work in this project only</strong> allows local edits and checks. <strong>Tools &amp; laptop access</strong> also allows relevant apps and trusted installs, with approval for higher-impact actions.</p><p>These are instructions. Actual access depends on the agent, connected tools, approval settings and operating system. Set restrictions in the product when they need to be enforced. Keep passwords and private details out of saved prompts.</p>'+
  linkTo('permissions')+linkTo('rules')+
  '<h3>Get a genuine second opinion</h3><p>Use <strong>Independent review</strong> to ask for a separate read-only agent. Supply the brief and the actual result. Let the reviewer find issues before hearing the author’s verdict. Then have the author verify and fix them. Subagents can use extra time and tokens, and may use the same model.</p><p>If delegation isn’t available, open a fresh chat and send the original request, the work and <strong>Review without editing</strong>. Bring verified findings back to the original chat. A self-check is useful but has less independence.</p>'+
  linkTo('agents')+linkTo('sub')+
  '<h3>Keep useful instructions</h3><p>Try one prompt on a typical task and check whether the outcome improves. Edit it for your workflow or save a whole stack as one new prompt. Press <kbd>/</kbd> to search and <kbd>Esc</kbd> to close a window.</p>'+
- '<h3>Research library</h3><p>These '+originals.length+' original prompts adapt ideas from the following '+Object.keys(references).length+' sources. The order highlights useful starting points. Effectiveness varies with the task, model and tools available.</p>'+
+ '<h3>Research library</h3><p>These '+originals.length+' original prompts and '+terms.length+' dictionary entries draw on the following '+Object.keys(references).length+' sources. Some features depend on the engine, version and target hardware. The order highlights useful starting points.</p>'+
  Object.keys(references).map(k=>linkTo(k,true)).join('')+'</div>','','wide')
 }
 function backup(){
@@ -387,6 +406,11 @@ document.addEventListener('click',event=>{
  if(menu.matches(':popover-open')&&action!=='more')menu.hidePopover()
  if(el.closest('#toast'))$('#toast').hidden=true
  switch(action){
+ case 'words':go('dictionary',false);break
+ case 'word-topic':topic=id;draw();$('#word-tools [aria-pressed=true]')?.focus({preventScroll:true});break
+ case 'word-reset':topic='all';go('dictionary');break
+ case 'try-word':topic='all';search.value=sampleQueries[id];draw();search.focus();break
+ case 'word-save':edit(p,true);$('#name').value=title(p);break
  case 'tab':go(id);break
  case 'home':go('all');break
  case 'allsearch':go('all',false);break
@@ -400,7 +424,7 @@ document.addEventListener('click',event=>{
  case 'read':preview(p);break
  case 'favorite':
   state.stars=toggle(state.stars,id);save()
-  if(activeModal==='read')$('.preview-bar').innerHTML=badge(p.cat)+favBtn(p)
+  if(activeModal==='read')$('.preview-bar').innerHTML=(p.topic?topicBadge(p):badge(p.cat))+favBtn(p)
   else document.querySelector('article[data-prompt="'+id+'"] [data-do="favorite"]')?.focus({preventScroll:true})
   break
  case 'more':actions(el,p);break

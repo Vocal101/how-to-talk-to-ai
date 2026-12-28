@@ -1,12 +1,27 @@
 # How to Talk to AI
 
-An offline prompt library for Codex and Claude Code. Search 92 prompts across nine categories, explore 128 developer terms, save your own prompts or combine a few instructions into a single message.
+An offline prompt builder and library for Codex and Claude Code. Describe a task in everyday language, search 92 reusable prompts or explore 128 developer terms.
 
 **[Get the offline app](How%20to%20Talk%20to%20AI.html)** · **[Developer dictionary](DICTIONARY.md)** · **[Website and app audit](ai-slop-audit.txt)** · **[General-purpose prompt](ultimate-prompt.txt)**
 
 To use the app, follow the file link above, choose **Download raw file** on GitHub, then open the downloaded HTML file in a modern browser. Everything the app needs is in that one file. The links under **Guide & sources** open external pages when you choose them.
 
 ![Prompt Bank with the general-purpose prompt pinned above the library](preview.png)
+
+## Build a prompt as you type
+
+Type a goal and any constraints in **Prompt builder**. For example, try “I want softer shadows in my game and the metal armor looks like shiny plastic. Keep it running at 60 FPS.”
+
+The builder picks relevant terms and suggests concrete checks. In this example, it combines penumbra, roughness, metalness and frame pacing. You can remove any suggestion or choose **Add term** to search the dictionary.
+
+- **Auto** picks a goal from your wording. Choose **Complete task**, **Review only**, **Plan only** or **Explain** to guide the draft.
+- **Independent review** adds a request for a separate reviewer. The builder itself never runs an agent.
+- Edit the result directly. **Rebuild** regenerates it from the description. **Undo** can recover the previous draft after a change.
+- Select **Copy prompt** or press **Ctrl+Enter** in the builder. **Save** keeps a reusable copy in **My prompts**. An unsaved draft lasts until you reload or close the app.
+
+The builder uses local English phrase matching and the built-in dictionary. It works without an API key and sends no task text to an external service. Check the selected terms and the draft, especially for ambiguous descriptions.
+
+![A game lighting request turned into a prompt with technical checks](builder-preview.png)
 
 ## Describe the problem in your own words
 

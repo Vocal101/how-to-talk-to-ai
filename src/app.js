@@ -102,7 +102,8 @@ function navRow(list,[id,[name,glyph,color]]){
 }
 function paintNav(){
  const list=allItems().filter(p=>!state.hidden.includes(p.id))
- $('#nav').innerHTML='<div>'+Object.entries(navs).map(t=>navRow(list,t)).join('')+'</div><div><h3>Categories</h3>'+catEntries.map(t=>navRow(list,t)).join('')+'</div>'
+ const shortcut='<button data-do="build"><span class="nav-ic">'+icon('wand-sparkles')+'</span>Prompt builder</button>'
+ $('#nav').innerHTML='<div>'+shortcut+Object.entries(navs).map(t=>navRow(list,t)).join('')+'</div><div><h3>Categories</h3>'+catEntries.map(t=>navRow(list,t)).join('')+'</div>'
  for(const b of $$('[data-do="agent"]'))b.setAttribute('aria-pressed',b.dataset.id===state.agent)
  for(const b of $$('[data-do="view"]'))b.setAttribute('aria-pressed',b.dataset.id===state.view)
  $('#stackNum').textContent=state.stack.length
@@ -116,6 +117,7 @@ function draw(){
  const query=search.value.trim()
  const words=browsing||(query&&tab==='all')?lookup(query,browsing?topic:'all'):[]
  updateDictionaryUi(browsing,query,words)
+ $('#builder').hidden=tab!=='all'||Boolean(query)
  if(browsing)list=words
  else if(terms.length)list=list.filter(p=>{
   if(p.topic)return wordScore(p,query)>0
@@ -150,7 +152,7 @@ function draw(){
   $('#collection').innerHTML='<div class="empty">'+icon(terms.length?'search':'inbox')+'<h3>'+heading+'</h3><p>'+note+'</p>'+btn(action,caption,'','outline')+(terms.length&&tab!=='all'?btn('allsearch','Search all prompts','','quiet'):'')+'</div>'
  }else $('#collection').innerHTML=list.map(card).join('')
 }
-function render(){paintNav();draw()}
+function render(){paintNav();draw();updateBuilderAgent()}
 function save(){persist();render()}
 function toast(msg,action='',caption='',id=''){
  clearTimeout(noticeTimer)
@@ -207,9 +209,9 @@ function preview(p){
  show('read',title(p),text,btn('edit','Edit','pencil','quiet',p.id)+'<div class="grow"></div>'+stackBtn(p)+btn('copy','Copy','copy','dark',p.id))
  editingId=p.id
 }
-function edit(p=null,duplicate=false,combined=''){
+function edit(p=null,duplicate=false,combined='',built=null){
  const existing=p&&!duplicate
- returnTo=combined?'stack':''
+ returnTo=combined&&!built?'stack':''
  const name=p?(duplicate?'Copy of ':'')+title(p):''
  const text=combined||(p?body(p):'')
  const category=p?.cat||(p?.topic?(p.topic==='ux'?'website':p.topic==='code'?'coding':'general'):categories[tab]?tab:'general')
@@ -218,9 +220,10 @@ function edit(p=null,duplicate=false,combined=''){
  '<label>Category<select id="category">'+catEntries.map(([k,[n]])=>'<option value="'+k+'" '+(category===k?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'+
  '<label>Prompt<textarea id="text" rows="8" maxlength="40000" required placeholder="Write the instructions you want to reuse…">'+esc(text)+'</textarea></label>'+
  '<p class="hint">'+icon('info')+'Type Codex or Claude Code. The agent switch updates both names in your title and prompt.</p></form>'
- show('edit',existing?'Edit prompt':combined?'Save stack as a prompt':'New prompt',form,
+ show('edit',existing?'Edit prompt':built?'Save to my prompts':combined?'Save stack as a prompt':'New prompt',form,
  btn('cancel-edit','Cancel','','quiet')+'<button class="btn yellow" type="submit" form="editor">Save prompt</button>')
  editingId=existing?p.id:''
+ if(built){$('#name').value=built.name;$('#category').value=built.category}
  $('#editor').oninput=()=>dirty=true
  $('#editor').onsubmit=e=>{
   e.preventDefault()
@@ -253,7 +256,7 @@ function markUsed(ids){
  paintNav()
  if(tab==='recent'||state.sort==='recent')draw()
 }
-async function copyText(text,ids,button){
+async function copyText(text,ids,button,successMessage=''){
  let ok=false
  try{await navigator.clipboard.writeText(text);ok=true}catch{
   const t=document.createElement('textarea')
@@ -269,14 +272,14 @@ async function copyText(text,ids,button){
   $('#fallback').select()
   return
  }
- markUsed(ids)
+ if(ids.length)markUsed(ids)
  if(button?.isConnected){
   const orig=button.innerHTML
   button.innerHTML=icon('check')+'Copied'
   button.disabled=true
   setTimeout(()=>{button.innerHTML=orig;button.disabled=false},1250)
  }
- toast(ids.length>1?'Stack copied':'Copied to clipboard')
+ toast(successMessage||(ids.length>1?'Stack copied':'Copied to clipboard'))
 }
 function combinedText(){
  return [adapt(state.goal.trim()),...state.stack.map(id=>body(find(id)))].filter(Boolean).join('\n\n')
@@ -336,6 +339,7 @@ function changeStack(id,delta){
 function guide(){
  show('guide','Guide & sources',
  '<div class="notes guide"><h3>Start with the task</h3><p>Say what you want and what a good result looks like. Copy a single prompt after your request, or use <strong>Add to stack</strong> to combine a few. Open Stack to arrange them, add your request and preview exactly what will be copied.</p>'+
+ '<h3>Turn a description into a prompt</h3><p>Open <strong>Prompt builder</strong> and type a goal, a problem and any constraints. The app matches English phrases to the dictionary and drafts instructions locally. You can remove terms, add your own picks, choose a goal or edit the final prompt. The matches are suggestions, so check the draft before using it.</p><p>Press Ctrl+Enter to copy. Save keeps a reusable version in My prompts. Unsaved builder drafts last until you close or reload the app.</p>'+
  '<div class="example"><strong>Try it on a website</strong><p>“Fix the sign-up form so a failed submission keeps what I typed.”</p><p>Add <strong>Test in a real browser</strong> for a working demonstration. If the change matters, add <strong>Independent review</strong> for another set of eyes.</p>'+btn('recipe','Add both to stack','layers','outline')+'</div>'+
  '<h3>Find the right word</h3><p>Choose <strong>Dictionary</strong> and describe a symptom such as “floating feet” or “the glass looks wrong.” The search uses local keywords and synonyms. Compare the definitions, open a term to preview its prompt and check the linked references. Use Customize to save your own version. Sliders are illustrations, and the values are examples.</p>'+
  '<h3>Switch agents</h3><p>Pick Codex or Claude Code at the top. The switch changes the name in prompts, including your own, and in the copied stack. Dictionary instructions work with either agent. The app doesn’t connect to an agent or send your text anywhere.</p>'+
@@ -406,6 +410,7 @@ document.addEventListener('click',event=>{
  if(menu.matches(':popover-open')&&action!=='more')menu.hidePopover()
  if(el.closest('#toast'))$('#toast').hidden=true
  switch(action){
+ case 'build':go('all');focusBuilder();break
  case 'words':go('dictionary',false);break
  case 'word-topic':topic=id;draw();$('#word-tools [aria-pressed=true]')?.focus({preventScroll:true});break
  case 'word-reset':topic='all';go('dictionary');break
@@ -495,6 +500,7 @@ dialog.addEventListener('click',e=>{
 })
 document.addEventListener('keydown',e=>{
  if(dialog.open)return
+ if(e.target.closest?.('#builder')&&e.target.matches('textarea,input,select'))return
  if(e.key==='Escape'){
   if(document.body.classList.contains('browsing'))closeMobile()
   if(document.activeElement===search){search.value='';draw();search.blur()}
@@ -518,4 +524,3 @@ search.addEventListener('input',()=>{draw();window.scrollTo(0,0)})
 $('#sort').addEventListener('change',e=>{state.sort=e.target.value;save()})
 window.addEventListener('resize',()=>{if(innerWidth>940)closeMobile();if(menu.matches(':popover-open'))menu.hidePopover()})
 window.addEventListener('scroll',()=>{if(menu.matches(':popover-open')&&Math.abs(scrollY-Number(menu.dataset.y))>3)menu.hidePopover()},{passive:true})
-render()

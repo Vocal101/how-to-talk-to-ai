@@ -3,8 +3,8 @@ const { readFileSync }=require('node:fs')
 const { runInNewContext }=require('node:vm')
 const assert=require('node:assert/strict')
 const read=path=>readFileSync(path,'utf8').replaceAll('\r\n','\n')
-const sources=['references','reading','library','dictionary','glossary'].map(k=>read('src/'+k+'.js')).join('\n')
-const {terms,topics,lookup,originals,references,hasDemo,pinnedId}=runInNewContext(sources+'\n;({terms,topics,lookup,originals,references,hasDemo,pinnedId})')
+const sources=['references','reading','library','dictionary','glossary','compose'].map(k=>read('src/'+k+'.js')).join('\n')
+const {terms,topics,lookup,originals,references,hasDemo,pinnedId,matchTerms,buildTaskPrompt,taskContext}=runInNewContext(sources+'\n;({terms,topics,lookup,originals,references,hasDemo,pinnedId,matchTerms,buildTaskPrompt,taskContext})')
 const ids=new Set()
 for(const entry of [...originals,...terms]){
  assert.ok(!ids.has(entry.id),entry.id)
@@ -15,7 +15,23 @@ for(const entry of [...originals,...terms]){
 for(const term of terms){
  assert.ok(term.meaning&&term.problem&&topics[term.topic])
  assert.equal(lookup(term.title,'all')[0]?.id,term.id)
+ assert.equal(matchTerms(term.title)[0]?.id,term.id)
+ assert.ok(buildTaskPrompt(term.title,[term]).includes(term.title))
 }
+const compose=q=>buildTaskPrompt(q,matchTerms(q),{agent:'Claude Code'})
+const lighting=compose('Make my game shadows softer and the armor less shiny. Keep 60 FPS.')
+assert.match(lighting,/^Claude Code,/)
+for(const item of ['Penumbra','Roughness','60 FPS'])assert.ok(lighting.includes(item))
+assert.match(compose('My player walks through walls.'),/Collider/)
+assert.doesNotMatch(compose('My player walks through walls.'),/spring arm/)
+assert.match(compose('Every time I refresh, my changes are gone.'),/Persistence/)
+assert.match(compose('My website looks like AI slop.'),/Visual hierarchy/)
+assert.equal(taskContext('Review my app. Do not make changes.').auto,'review')
+assert.equal(taskContext('Fix the shadows. Do not change the character model.').auto,'do')
+assert.equal(taskContext('Plan a redesign without touching the files.').auto,'plan')
+assert.equal(taskContext('Explain how to fix foot sliding.').auto,'explain')
+assert.equal(matchTerms('Write an email to my friend about our game').length,0)
+assert.equal(buildTaskPrompt('  ',[]),'')
 for(const [symptom,expected] of Object.entries({
  'how do I make the shadows softer':'penumbra',
  'my shadows look too sharp':'penumbra',

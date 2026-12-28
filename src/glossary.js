@@ -44,7 +44,7 @@ function updateDictionaryUi(active,query,words){
  const heading=active?'Developer dictionary':'How to talk to AI'
  const example=$('#examples'),tabs=$('#word-tools'),matches=$('#matches')
  $('.intro h1').textContent=heading
- $('.intro p').textContent=active?'Describe what you see. Find the term and copy a precise request.':'Copy a prompt or stack a few to add to your message.'
+ $('.intro p').textContent=active?'Describe what you see. Find the term and copy a precise request.':tab==='all'&&!query?'Turn everyday language into a prompt, or pick one from the library.':'Copy a prompt or stack a few to add to your message.'
  $('.intro').classList.toggle('dictionary-intro',active)
  search.placeholder=active?'Search a term or describe a problem...':'Search prompts or terms...'
  search.setAttribute('aria-label',active?'Search terms and symptoms':'Search prompts')

@@ -1,0 +1,45 @@
+<section id="builder" aria-labelledby="build-title">
+  <div class="builder-top">
+    <h2 id="build-title"><span>@i(wand-sparkles)</span>Prompt builder</h2>
+    <div class="builder-controls">
+      <button id="restore-builder" hidden>@i(undo-2)Undo</button>
+      <button id="clear-builder" hidden>Clear</button>
+      <button id="collapse-builder" class="ib" aria-controls="build-form" aria-expanded="true" aria-label="Collapse prompt builder">@i(chevron-up)</button>
+    </div>
+  </div>
+  <div id="build-form">
+    <div class="plain-wrap">
+      <textarea rows="2" maxlength="6000" id="plain" aria-label="Describe your task" placeholder="Describe what you want to do in your own words…" spellcheck="true"></textarea>
+    </div>
+    <div id="suggestions"><span>Try an example</span></div>
+    <div id="live-prompt" hidden>
+      <div class="build-options">
+        <span id="chosen-words"></span>
+        <button id="pick-word" aria-expanded="false" aria-controls="word-picker">@i(plus)Add term</button>
+        <button id="auto-terms" hidden>Reset terms</button>
+      </div>
+      <div id="word-picker" hidden>
+        <div>@i(search)<input type="search" aria-label="Find a dictionary term" autocomplete="off" placeholder="Look up any of the 128 dictionary terms…"><button class="ib" aria-label="Close term picker">@i(x)</button></div>
+        <div id="term-options"></div>
+      </div>
+      <div class="build-caption">
+        <label for="generated">@i(sparkles)<span id="build-agent">Your prompt</span></label>
+        <div class="build-modes">
+          <button id="regenerate" hidden>@i(rotate-ccw)Rebuild</button>
+          <select id="intent" aria-label="Prompt goal">
+            <option value="auto">Auto</option><option value="do">Complete task</option><option value="review">Review only</option><option value="plan">Plan only</option><option value="explain">Explain</option>
+          </select>
+        </div>
+      </div>
+      <div id="builder-notice" role="status"></div>
+      <textarea aria-label="Editable prompt" id="generated" maxlength="30000" spellcheck="true"></textarea>
+      <div class="build-footer">
+        <label><input type="checkbox" id="review-check">Independent review</label>
+        <div class="build-actions">
+          <button class="btn outline" id="save-generated">@i(bookmark)Save</button>
+          <button class="btn dark" id="copy-generated" title="Copy prompt (Ctrl+Enter)">@i(copy)Copy prompt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
